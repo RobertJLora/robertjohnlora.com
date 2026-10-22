@@ -76,9 +76,10 @@ if (nums.length && !reduceMotion.matches) {
     const t0 = performance.now();
     const dur = 900;
     const frame = (t: number) => {
-      const k = Math.min(1, (t - t0) / dur);
+      // rAF time can sit before t0; unclamped, the ease went negative and printed numbers like +-1570%.
+      const k = Math.min(1, Math.max(0, (t - t0) / dur));
       const ease = 1 - (1 - k) ** 3;
-      n.textContent = final.replace(/\d+/g, (d) => String(Math.round(Number(d) * ease)));
+      n.textContent = final.replace(/\d[\d,]*/g, (d) => Math.round(Number(d.replace(/,/g, '')) * ease).toLocaleString('en-US'));
       if (k < 1) requestAnimationFrame(frame);
       else n.textContent = final;
     };
@@ -309,7 +310,7 @@ function helpOut(): Node[] {
     ['play crawl', 'jump straight into a game'],
     ['notes', 'resources and quotes'],
     ['contact', 'email, linkedin, github'],
-    ['cat onboard', 'open one case study'],
+    ['cat chamber', 'open one case study'],
     ['open linkedin', 'open a link in a new tab'],
     ['theme day', 'switch to the light theme'],
     ['fortune', 'a random quote'],
@@ -432,7 +433,7 @@ function run(raw: string) {
         row(...[...Object.keys(EXTERNAL), ...GAMES].map((k) => chip(`open ${k}`, k))));
     }
     case 'whoami':
-      return print(cmd, line('robert lora. director of SEO at uSERP, running a ~$1M B2B client portfolio.'), line('miami kid, based in barcelona.', 'out-dim'));
+      return print(cmd, line('robert lora. director of SEO at uSERP. I run SEO strategy for the team\'s 23 clients and have owned SEO for 19 brands since oct 2025.'), line('miami kid, currently in barcelona.', 'out-dim'));
     case 'theme': {
       const want = ({ day: 'day', light: 'day', dawn: 'day', night: 'night', dark: 'night', moon: 'night' } as Record<string, 'day' | 'night'>)[a0];
       if (want) { setTheme(want); return print(cmd, line(`theme set to ${want}`, 'out-dim')); }
