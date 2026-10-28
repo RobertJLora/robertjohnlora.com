@@ -210,7 +210,7 @@ const EXTERNAL: Record<string, string> = {
 };
 const CASE_SLUGS = CASES.map((c) => c.slug);
 const CASE_ALIAS: Record<string, string> = {
-  formhealth: 'form-health', form: 'form-health', 'chamber-of-commerce': 'chamber', chamberofcommerce: 'chamber', bigc: 'bigcommerce',
+  'chamber-of-commerce': 'chamber', chamberofcommerce: 'chamber', bigc: 'bigcommerce',
 };
 const COMMANDS = ['help', 'ls', 'cd', 'cat', 'open', 'whoami', 'theme', 'fortune', 'history', 'clear', 'copy', 'pwd', 'echo', 'sudo', 'exit', 'salsa', 'play', 'uptime', ...SECTIONS, 'quotes', 'resources'];
 const QUOTES = (quoteGroups as { quotes: { text: string; by: string }[] }[]).flatMap((g) => g.quotes);

@@ -24,33 +24,33 @@ export const CASES: CaseStudy[] = [
       { num: '3,177', lbl: 'top-3 ranking positions (from 0)' },
     ],
     compare: {
-      caption: 'ahrefs monthly traffic, 0 to 75K',
+      caption: 'estimated monthly traffic, 0 to 75K',
       rows: [
         { k: 'from', v: '16', pct: 0.02 },
         { k: 'peak', v: '74,530', pct: 99.4 },
       ],
     },
-    story: "a business directory in wired rhino's own site portfolio. I led its off-page SEO and digital PR: press releases, broken links, resource pages. pure link building, no content. its ahrefs traffic peaked at 74,530 in nov 2022 and was 31,392 when I left in may 2024.",
+    story: "a business directory in wired rhino's own site portfolio. I led its off-page SEO and digital PR: press releases, broken links, resource pages. pure link building, no content. its estimated traffic peaked at 74,530 in nov 2022 and was 31,392 when I left in may 2024.",
     site: { href: 'https://www.chamberofcommerce.org/', label: 'chamberofcommerce.org' },
   },
   {
-    slug: 'edtech',
-    name: 'edtech client',
-    hint: '50 to 83 AI overview citations',
-    industry: 'edtech',
-    term: 'jun 2026 to now (uSERP)',
+    slug: 'saas',
+    name: 'workforce analytics saas',
+    hint: 'non-branded traffic doubled in six months',
+    industry: 'B2B SaaS',
+    term: 'jul to dec 2024 (uSERP)',
     stats: [
-      { num: '83', lbl: 'US searches citing it in google AI overviews (from 50)' },
-      { num: '+66%', lbl: 'jul 1 to oct 4, 2026' },
+      { num: '2x', lbl: 'estimated non-branded organic traffic a month (14,388 to 28,774)' },
+      { num: '+32%', lbl: 'total organic traffic, same six months' },
     ],
     compare: {
-      caption: 'US searches with an AI overview citation, 0 to 100',
+      caption: 'estimated non-branded traffic a month, 0 to 30K',
       rows: [
-        { k: 'jul 1', v: '50', pct: 50 },
-        { k: 'oct 4', v: '83', pct: 83 },
+        { k: 'jul 2024', v: '14,388', pct: 48.0 },
+        { k: 'dec 2024', v: '28,774', pct: 95.9 },
       ],
     },
-    story: "I've run SEO for this edtech client since june 2026. between jul 1 and oct 4, 2026, the US searches where google's AI overviews cite it went from 50 to 83. ahrefs data.",
+    story: "a workforce analytics SaaS client I ran SEO for at uSERP, from the engagement's jul 2024 start until I moved on in dec 2024. over those six months its non-branded organic traffic doubled, while traffic on its own brand name fell 16%.",
   },
   {
     slug: 'namechk',
@@ -59,11 +59,11 @@ export const CASES: CaseStudy[] = [
     industry: 'username and domain checker',
     term: 'nov 2018 to may 2024 (wired rhino)',
     stats: [
-      { num: '+129%', lbl: 'ahrefs organic traffic a month' },
+      { num: '+129%', lbl: 'estimated organic traffic a month' },
       { num: '+43%', lbl: 'referring domains (2,452 to 3,518)' },
     ],
     compare: {
-      caption: 'ahrefs monthly traffic, 0 to 90K',
+      caption: 'estimated monthly traffic, 0 to 90K',
       rows: [
         { k: 'from', v: '35,706', pct: 39.7 },
         { k: 'to', v: '81,759', pct: 90.8 },
@@ -73,43 +73,15 @@ export const CASES: CaseStudy[] = [
     site: { href: 'https://namechk.com/', label: 'namechk.com' },
   },
   {
-    slug: 'form-health',
-    name: 'form health',
-    hint: '+84% top-3 positions',
-    industry: 'telehealth obesity medicine',
-    term: 'may to dec 2024 (uSERP)',
-    stats: [
-      { num: '+84%', lbl: 'top-3 ranking positions' },
-      { num: '+78%', lbl: 'referring domains (348 to 620)' },
-    ],
-    compare: {
-      caption: 'top-3 ranking positions, 0 to 1,500',
-      rows: [
-        { k: 'from', v: '792', pct: 52.8 },
-        { k: 'to', v: '1,456', pct: 97.1 },
-      ],
-    },
-    story: 'I ran SEO for form health from may to december 2024. during that time its top-3 ranking positions rose 84% and its referring domains 78%, while similar sites stayed flat on top-3 rankings and gained 20% in referring domains. ahrefs data.',
-    site: { href: 'https://www.formhealth.co/', label: 'formhealth.co' },
-  },
-  {
     slug: 'bigcommerce',
     name: 'bigcommerce',
-    hint: '+18% monthly traffic',
+    hint: 'link outreach, ~500K monthly visits',
     industry: 'e-commerce platform',
-    term: 'apr to nov 2018 (at agency)',
+    term: 'jun to oct 2018 (at agency)',
     stats: [
-      { num: '+18%', lbl: 'ahrefs organic traffic a month' },
-      { num: '+2,722', lbl: 'top-3 ranking positions' },
+      { num: '~500K', lbl: 'estimated monthly organic visits while I worked on it' },
     ],
-    compare: {
-      caption: 'ahrefs monthly traffic, 0 to 520K',
-      rows: [
-        { k: 'from', v: '425,768', pct: 81.9 },
-        { k: 'to', v: '502,470', pct: 96.6 },
-      ],
-    },
-    story: "early agency work at organic growth marketing, where I supported bigcommerce's technical and on-page SEO. bigcommerce was pre-IPO. they'd go on to have the biggest first-day pop of 2020 (+201%). 60,000+ merchants, sony and toyota among them.",
+    story: "early agency work at organic growth marketing, where I built link outreach campaigns for bigcommerce: cloud and headless commerce, holiday, and affiliate lists. bigcommerce was pre-IPO. they'd go on to have the biggest first-day pop of 2020 (+201%). 60,000+ merchants, sony and toyota among them.",
     site: { href: 'https://www.bigcommerce.com/', label: 'bigcommerce.com' },
   },
 ];
