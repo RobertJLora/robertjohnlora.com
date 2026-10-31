@@ -5,14 +5,14 @@ import { CASES } from '../data/cases';
 
 <Layout
   title="SEO Case Studies"
-  description="SEO results with the numbers behind them: ChamberofCommerce.org from 16 to a 74,530 monthly peak, NameChk.com +129%, and a SaaS client's non-branded organic traffic doubled in six months."
+  description="SEO results with the numbers behind them: a SaaS client's non-branded traffic doubled in six months, linked glossary pages up 61% at a cybersecurity SaaS, two tour operator articles up 7x, NameChk.com +129%, and ChamberofCommerce.org from 16 to a 74,530 peak."
   currentSlug="case-studies"
 >
   <div class="work" data-view="list">
     <div class="work-head">
       <p class="echo" aria-hidden="true"><span class="cwd">~/work</span><span class="chev"></span><span class="cmd">ls cases</span></p>
       <h1 class="page-title">case studies</h1>
-      <p class="lede">results from sites I've worked on, measured over the time I worked on them. numbers are third-party traffic estimates, not analytics.</p>
+      <p class="lede">results and diagnoses from sites I've worked on, measured over the time I worked on them. each case says where its numbers come from: the client's search console, or third-party estimates.</p>
     </div>
 
     <div class="split" data-view="list">
@@ -38,6 +38,7 @@ import { CASES } from '../data/cases';
             <dl class="kv case-meta">
               <div><dt>industry</dt><dd>{c.industry}</dd></div>
               <div><dt>term</dt><dd>{c.term}</dd></div>
+              <div><dt>data</dt><dd>{c.data}</dd></div>
             </dl>
             <ul class="stats">
               {c.stats.map((s) => (

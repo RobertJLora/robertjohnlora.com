@@ -99,9 +99,9 @@ if (lastLogin) {
   lastLogin.hidden = false;
 }
 
-/* ---------- Barcelona clock (same Europe/Madrid zone) ---------- */
+/* ---------- clock, in the visitor's own time zone (the site names no home city) ---------- */
 const clock = $<HTMLTimeElement>('#clock');
-const clockFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const clockFmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
 const tick = () => {
   if (!clock) return;
   const now = new Date();
@@ -433,7 +433,7 @@ function run(raw: string) {
         row(...[...Object.keys(EXTERNAL), ...GAMES].map((k) => chip(`open ${k}`, k))));
     }
     case 'whoami':
-      return print(cmd, line('robert lora. director of SEO at uSERP. I run SEO strategy for the team\'s 23 clients and have owned SEO for 19 brands since oct 2025.'), line('miami kid, currently in barcelona.', 'out-dim'));
+      return print(cmd, line('robert lora. director of SEO at uSERP. I run SEO strategy for the team\'s 23 clients and have owned SEO for 19 brands since oct 2025.'), line('miami kid.', 'out-dim'));
     case 'theme': {
       const want = ({ day: 'day', light: 'day', dawn: 'day', night: 'night', dark: 'night', moon: 'night' } as Record<string, 'day' | 'night'>)[a0];
       if (want) { setTheme(want); return print(cmd, line(`theme set to ${want}`, 'out-dim')); }

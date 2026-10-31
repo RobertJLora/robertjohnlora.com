@@ -17,7 +17,7 @@ const groups: { dir: string; note: string; items: Build[] }[] = [
     dir: 'agents',
     note: 'how i get claude to do more, and to check its own work.',
     items: [
-      { name: 'ai citation research', desc: 'finds the pages chatgpt, gemini and perplexity cite when buyers ask for an SEO agency. its first batch sampled 590 pages and found 367 worth pitching for a listing.' },
+      { name: 'ai citation research', desc: 'finds the pages chatgpt and gemini cite when buyers ask for an SEO agency. its first batch sampled 590 pages and found 367 worth pitching for a listing.' },
       { name: 'council review', desc: 'before something important ships, one model writes a rubric for it, then claude opus, claude fable and gpt grade it in parallel. a problem only blocks the release if both model families flag it.' },
       { name: 'parathink', desc: "splits a research question across 2-15 agents, gives each its own territory so they don't repeat each other, and waits until the question is covered before writing it up." },
       { name: 'storm research', desc: 'my version of the storm method: it finds the angles on a topic, researches each one with its own agent, checks every citation against its source, and writes one brief.', credit: { label: "stanford's storm", href: 'https://github.com/stanford-oval/storm' } },
