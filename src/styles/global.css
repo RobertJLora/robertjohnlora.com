@@ -33,6 +33,8 @@
     --ctl: #6e6a86;
     --unlit: #403d52;
     --on-accent: #191724;
+    --rim: #403d52;
+    --tab-sel: #26233a;
 
     --font: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --fs-body: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
@@ -41,8 +43,12 @@
     --fs-case: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
     --measure: 72ch;
     --pad-x: clamp(1rem, 0.6rem + 1.6vw, 2.25rem);
-    --bar-h: 40px;
-    --title-h: 40px;
+    --bar-h: 8px;
+    --title-h: 8px;
+    /* the Rex window: sidebar width, the gap between panes, and the sidebar's sans-serif */
+    --side-w: 266px;
+    --gap: 8px;
+    --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
     --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M2.5 2.5l5 4.5-5 4.5' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 
@@ -65,6 +71,8 @@
     --ctl: #797593;
     --unlit: #cecacd;
     --on-accent: #faf4ed;
+    --rim: color-mix(in srgb, #cecacd 70%, #f2e9e1);
+    --tab-sel: #faf4ed;
   }
   /* Without JavaScript there is no data-theme, so follow the system setting directly. */
   @media (prefers-color-scheme: light) {
@@ -86,11 +94,15 @@
       --ctl: #797593;
       --unlit: #cecacd;
       --on-accent: #faf4ed;
+      --rim: color-mix(in srgb, #cecacd 70%, #f2e9e1);
+      --tab-sel: #faf4ed;
     }
   }
 
-  @media (max-width: 767px), (pointer: coarse) {
-    :root { --bar-h: 44px; --title-h: 44px; }
+  /* --title-h and --bar-h are what sits over the top and bottom of the content (crawl sizes its board by them):
+     one pane gap on a desktop, the 48 px top bar plus a gap on a phone */
+  @media (max-width: 767px) {
+    :root { --title-h: 56px; }
   }
 
   /* ---------- base ---------- */
@@ -133,134 +145,132 @@
   }
   .skip:focus { inset-block-start: 0.5rem; color: var(--on-accent); }
 
-  /* ---------- window ---------- */
-  /* The document scrolls. Both bars are fixed rather than sticky: Chrome scrolls a sticky
-     element's in-flow position into view when one of its controls takes focus. */
+  /* ---------- window: the Rex look, a sidebar of tabs beside rounded panes ---------- */
+  /* The document scrolls; the sidebar is sticky beside it. Panes take --base, the frame behind them
+     takes --surface, and a pane's edge is --rim, a tint of --hl. */
+  html, body { background: var(--surface); }
   .window {
-    display: flex; flex-direction: column;
+    display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr);
     min-block-size: 100dvh;
-    background: var(--base);
-    padding-block-start: var(--title-h);
-    padding-block-end: calc(var(--bar-real, var(--bar-h)) + env(safe-area-inset-bottom));
-  }
-
-  /* title bar: macos-titlebar-style = tabs */
-  .titlebar {
-    position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 20;
     padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
-    display: flex; align-items: stretch;
-    block-size: var(--title-h);
-    background: var(--surface);
-    border-block-end: 1px solid var(--hl);
   }
-  .lights { display: flex; align-items: center; gap: 8px; padding-inline: 16px 18px; flex: none; }
+  .side-collapsed .window { grid-template-columns: 0 minmax(0, 1fr); }
+
+  /* ---------- sidebar ---------- */
+  .sidebar {
+    position: sticky; inset-block-start: 0; block-size: 100dvh;
+    display: flex; flex-direction: column; min-inline-size: 0;
+    font-family: var(--ui); font-size: 14px;
+  }
+  .sidebar-top { display: flex; align-items: center; gap: 10px; block-size: 52px; padding-inline: 18px 12px; flex: none; }
+  .lights { display: flex; gap: 8px; }
   .lights i { inline-size: 12px; block-size: 12px; border-radius: 50%; background: var(--p1); }
   .lights i:nth-child(2) { background: var(--p3); }
   .lights i:nth-child(3) { background: var(--p2); }
-  .tabs {
-    display: flex; flex: 1; min-inline-size: 0;
-    overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  .icon-btn {
+    display: inline-grid; place-items: center; inline-size: 32px; block-size: 32px; padding: 0; margin: 0; flex: none;
+    border: 0; border-radius: 7px; background: transparent; color: var(--subtle); cursor: pointer; font: inherit;
   }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tabs[data-fade="end"] { mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); }
-  .tabs[data-fade="start"] { mask-image: linear-gradient(90deg, transparent, #000 2.5rem); }
-  .tabs[data-fade="both"] { mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); }
+  .icon-btn:hover { background: var(--hover); color: var(--fg); }
+  .icon-btn svg { inline-size: 18px; block-size: 18px; }
+  #sidebar-toggle { margin-inline-start: 6px; }
+  .phone-title { display: none; }
+
+  .side-menu { flex: 1; min-block-size: 0; display: flex; flex-direction: column; }
+  .tabs { flex: 1; overflow-y: auto; padding: 4px 10px 12px; }
+  .tabs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .tab-group { margin: 18px 10px 8px; font-size: 12.5px; font-weight: 500; color: var(--subtle); }
+  .tab-group:first-child { margin-block-start: 8px; }
   .tab {
-    flex: 1 1 0; min-inline-size: max-content;
-    display: flex; align-items: center; justify-content: center; gap: 0.45em;
-    padding-inline: clamp(0.35rem, 1.1vw, 1rem);
-    font-size: var(--fs-small); color: var(--subtle); text-decoration: none;
-    border-inline-start: 1px solid var(--hl);
-    white-space: nowrap;
+    display: flex; align-items: center; block-size: 32px; padding-inline: 12px;
+    border: 1px solid transparent; border-radius: 10px;
+    color: var(--subtle); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .tab:first-child { border-inline-start: 0; }
-  .tab:hover { color: var(--fg); background: var(--hover); }
-  .tab:focus-visible { outline-offset: -4px; }
-  .tab[aria-current="page"] {
-    background: var(--sel); color: var(--on-sel); font-weight: 600;
-  }
-  .tab[aria-current="page"]::before {
-    content: ""; inline-size: 0.55em; block-size: 0.9em; flex: none;
-    background: var(--t-iris);
-    -webkit-mask: var(--chev) center / contain no-repeat; mask: var(--chev) center / contain no-repeat;
-  }
-  @media (max-width: 767px) {
-    .lights { display: none; }
-    .tab { font-size: 0.8125rem; }
-    .tab[aria-current="page"]::before { display: none; }
-  }
-  @media (max-width: 379px) {
-    .tab { font-size: 0.75rem; padding-inline: 0.25rem; }
-  }
+  .tab:hover { background: var(--hover); color: var(--fg); }
+  .tab[aria-current="page"] { background: var(--tab-sel); border-color: var(--rim); color: var(--fg); font-weight: 600; }
 
-  /* content pane */
-  .pane { flex: 1; padding: 1.75rem var(--pad-x) 3rem; min-inline-size: 0; }
-  .pane:focus { outline: none; }
-  .pane.is-game { max-inline-size: 760px; }
-  @media (max-width: 767px) { .pane { padding-block: 1rem 2rem; } }
-
-  /* ---------- dock: command output above one bottom bar ---------- */
-  .dock {
-    position: fixed; inset-block-end: 0; inset-inline: 0; z-index: 20;
-    background: var(--surface);
-    border-block-start: 1px solid var(--hl);
-    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
-    padding-block-end: env(safe-area-inset-bottom);
+  /* contact under the tabs: the address, a copy button and the visitor's local time */
+  .side-contact {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px;
+    margin: 0 10px; padding: 10px 2px 4px 12px; border-block-start: 1px solid var(--rim);
+    font-size: 13px; color: var(--subtle);
   }
-  .out { display: grid; grid-template-rows: auto 1fr; max-block-size: min(45vh, 26rem); background: var(--base); }
-  .out:not(.is-open) { max-block-size: 0; overflow: hidden; }
-  .out.is-open { border-block-end: 1px solid var(--hl); }
-  .out-head {
-    display: flex; align-items: center; gap: 1rem; justify-content: space-between;
-    padding: 0.25rem 0.5rem 0 var(--pad-x);
-  }
-  .out-head .echo { margin: 0; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
-  .out-close {
-    flex: none; display: inline-flex; align-items: center; gap: 0.5rem;
-    min-block-size: 36px; padding: 0 0.75rem; border: 1px solid var(--ctl); border-radius: 8px;
-    background: transparent; color: var(--fg); font-size: var(--fs-small); cursor: pointer;
-  }
-  .out-close:hover { background: var(--hover); }
-  .out-body { overflow-y: auto; padding: 0.5rem var(--pad-x) 1rem; max-inline-size: calc(var(--measure) + 2 * var(--pad-x)); }
-  @media (pointer: coarse) { .out-close { min-block-size: 44px; } }
-
-  .bar {
-    display: flex; align-items: stretch; flex-wrap: wrap;
-    min-block-size: var(--bar-h);
-    font-size: var(--fs-small);
-  }
-  .seg {
-    display: flex; align-items: center; gap: 0.5em; flex: none;
-    min-block-size: var(--bar-h); padding-inline: 0.75rem;
-    white-space: nowrap; border: 0; background: none; color: var(--fg);
-    font: inherit; text-decoration: none;
-  }
-  button.seg { cursor: pointer; }
-  .seg:focus-visible { outline-offset: -3px; }
-  .seg-name { background: var(--t-iris); color: var(--on-accent); font-weight: 600; }
-  .seg-name:hover { color: var(--on-accent); background: var(--t-rose); }
-  .seg-path { color: var(--t-iris); flex: 1 1 auto; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
-  .seg-clock { color: var(--subtle); border-inline-start: 1px solid var(--hl); }
+  .side-mail { color: var(--t-foam); }
+  .side-copy { inline-size: 28px; block-size: 28px; }
+  .side-copy svg { inline-size: 15px; block-size: 15px; }
+  .side-clock { flex: 1 0 100%; }
   .clock-time { color: var(--fg); font-variant-numeric: tabular-nums; }
   .clock-time:empty { display: none; }
-  .seg-theme, .seg-copy, .seg-term { border-inline-start: 1px solid var(--hl); }
-  .seg-theme:hover, .seg-copy:hover, .seg-term:hover { background: var(--hover); }
-  .seg svg { inline-size: 1rem; block-size: 1rem; flex: none; }
-  .seg-mail { background: var(--t-rose); color: var(--on-accent); font-weight: 600; }
-  .seg-mail:hover { color: var(--on-accent); background: color-mix(in srgb, var(--t-rose) 86%, var(--fg)); }
-  .seg-term { color: var(--t-iris); font-weight: 500; }
+
+  .sidebar-foot { display: flex; align-items: center; justify-content: flex-end; gap: 4px; padding: 10px 12px 14px 20px; flex: none; }
+  .layout-btn { margin-inline-end: auto; }
+  .term-btn { font-family: var(--font); font-size: 13px; font-weight: 500; color: var(--t-iris); inline-size: auto; padding-inline: 8px; }
+  .term-btn[aria-expanded="true"] { background: var(--hover); color: var(--fg); }
   .icon-moon { display: none; }
   :root[data-theme="day"] .icon-sun { display: none; }
   :root[data-theme="day"] .icon-moon { display: block; }
 
-  /* the prompt */
-  .prompt {
-    flex: 1 1 16rem; min-inline-size: 0;
-    display: flex; align-items: center;
-    padding-inline: 0.75rem 0.5rem;
+  /* collapsed (the sidebar button, or by default on game pages and case studies between 768 and 1099 px):
+     the zero-width column clips the tabs (still in the page, made inert by terminal.ts); the top row and the
+     window buttons stay reachable in a strip across the top */
+  @media (min-width: 768px) { :root.side-collapsed { --title-h: 52px; } }
+  .side-collapsed .sidebar { overflow: hidden; z-index: 15; }
+  .side-collapsed .lights { display: none; }
+  .side-collapsed .sidebar-top {
+    position: fixed; z-index: 15; inset-block-start: 0; inset-inline: 0; block-size: 52px; padding-inline: 10px;
+    background: var(--surface); border-block-end: 1px solid var(--rim);
   }
-  .prompt:focus-within { outline: 2px solid var(--cursor); outline-offset: -3px; border-radius: 4px; }
-  .ps1 { display: flex; align-items: center; flex: none; color: var(--t-iris); cursor: text; }
+  .side-collapsed .sidebar-foot { position: fixed; z-index: 16; inset-block-start: 10px; inset-inline-end: 10px; padding: 0; }
+  .side-collapsed .layout-btn { margin-inline-end: 0; }
+
+  /* ---------- panes ---------- */
+  .panes { display: grid; gap: var(--gap); align-content: start; padding: var(--gap) var(--gap) calc(var(--gap) + var(--term-h, 0px)) 0; min-inline-size: 0; }
+  .side-collapsed .panes { padding-inline-start: var(--gap); padding-block-start: calc(52px + var(--gap)); }
+  .panes:focus { outline: none; }
+  .pane { background: var(--base); border: 1px solid var(--rim); border-radius: 12px; min-inline-size: 0; }
+  .pane-head {
+    display: flex; align-items: center; gap: 4px; block-size: 40px; padding-inline: 16px 8px;
+    font-family: var(--ui); font-size: 13.5px; color: var(--subtle);
+  }
+  .pane-label { flex: 1; min-inline-size: 0; margin: 0; font: inherit; color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pane-body { padding: 4px clamp(20px, 2.4vw, 36px) 32px; }
+  /* an inner page: its content in one pane that fills the window */
+  .page-pane { min-block-size: calc(100dvh - 2 * var(--gap) - var(--term-h, 0px)); }
+  .side-collapsed .page-pane { min-block-size: calc(100dvh - 52px - 2 * var(--gap) - var(--term-h, 0px)); }
+  .page-body { padding: 0.75rem var(--pad-x) 3rem; }
+  .is-game .page-body > * { max-inline-size: calc(760px - 2 * var(--pad-x)); }
+
+  /* ---------- the command prompt: a terminal pane docked under the content ---------- */
+  .term {
+    position: fixed; z-index: 25; inset-block-end: var(--gap); inset-inline: var(--side-w) var(--gap);
+    display: none; grid-template-rows: auto auto auto;
+    background: var(--base); border: 1px solid var(--rim); border-radius: 12px;
+    box-shadow: 0 -10px 32px rgba(25, 23, 36, 0.10);
+    margin-inline-start: env(safe-area-inset-left);
+  }
+  .side-collapsed .term { inset-inline-start: var(--gap); }
+  .js.prompt-open .term { display: grid; }
+  .term-head { border-block-end: 1px solid var(--rim); }
+  .term-head .pane-label { color: var(--t-iris); font-family: var(--font); font-size: var(--fs-small); }
+  /* the header shows the last command once there is one, otherwise the folder */
+  .term-head .echo { flex: 1; min-inline-size: 0; margin: 0; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .term-head .echo > * { display: inline-block; vertical-align: middle; }
+  .term-head .echo:empty { display: none; }
+  .term-head .echo:not(:empty) + .pane-label { display: none; }
+  .out-close {
+    flex: none; display: inline-flex; align-items: center;
+    block-size: 28px; padding: 0 0.625rem; border: 1px solid var(--ctl); border-radius: 7px;
+    background: transparent; color: var(--fg); font-family: var(--font); font-size: var(--fs-small); cursor: pointer;
+  }
+  .out-close:hover { background: var(--hover); }
+  .out { display: grid; max-block-size: min(45vh, 26rem); }
+  .out:not(.is-open) { display: none; }
+  .out.is-open { border-block-end: 1px solid var(--rim); }
+  .out-body { overflow-y: auto; padding: 0.5rem var(--pad-x) 1rem; max-inline-size: calc(var(--measure) + 2 * var(--pad-x)); }
+
+  .prompt { display: flex; align-items: center; min-block-size: 44px; padding-inline: var(--pad-x) 0.5rem; border-radius: 0 0 11px 11px; }
+  .prompt:focus-within { outline: 2px solid var(--cursor); outline-offset: -3px; }
+  .ps1 { display: flex; align-items: center; flex: none; color: var(--t-iris); cursor: text; font-size: var(--fs-small); }
   .chev {
     display: inline-block; inline-size: 0.62em; block-size: 1em; margin-inline: 0.55em;
     background: var(--t-iris);
@@ -274,30 +284,82 @@
   .prompt input::placeholder { color: var(--subtle); opacity: 1; }
   .prompt input:focus::placeholder { color: transparent; }
 
-  /* JavaScript off: no prompt, no toggles; the path and "email me" still show */
-  .no-js .prompt, .no-js .seg-theme, .no-js .seg-copy, .no-js .seg-term { display: none; }
-  .js .seg-path { display: none; }
+  /* JavaScript off: the buttons and the prompt would do nothing, so they are not shown; every link still is */
+  .no-js #sidebar-toggle, .no-js .theme-btn, .no-js .term-btn, .no-js .side-copy, .no-js .side-clock, .no-js .layout-btn, .no-js .term { display: none; }
 
-  @media (max-width: 1100px) { .seg-clock { display: none; } }
+  /* ---------- pane controls (wide screens with a mouse, set by scripts/pane-layout.ts) ---------- */
+  :root:not(.ix) .pane-btn, :root:not(.ix) .divider, :root:not(.ix) .layout-btn { display: none; }
+  .pane-btn { inline-size: 28px; block-size: 28px; border-radius: 6px; }
+  .pane-btn svg { inline-size: 15px; block-size: 15px; }
+  .ix [data-pane] > .pane-head { cursor: grab; user-select: none; }
+  .ix [data-pane].is-dragging { position: relative; z-index: 10; cursor: grabbing; box-shadow: 0 14px 36px rgba(25, 23, 36, 0.16); }
+  .ix [data-pane].is-target { border-color: var(--t-iris); box-shadow: inset 0 0 0 1px var(--t-iris); }
+  .divider { grid-area: d; position: relative; cursor: col-resize; touch-action: none; border-radius: 4px; }
+  .divider::after {
+    content: ""; position: absolute; inset-block: 40%; inset-inline-start: 2px; inline-size: 4px; border-radius: 2px;
+    background: var(--rim); transition: background-color 120ms;
+  }
+  .divider:hover::after, .divider:focus-visible::after, .divider.is-active::after { background: var(--t-iris); }
+  /* Zoom lays the pane over the whole pane area, as Rex does. The other panes stay in the page underneath. */
+  .ix [data-pane].is-zoomed {
+    position: fixed; z-index: 20; inset: var(--gap) var(--gap) var(--gap) var(--side-w);
+    overflow: auto; overscroll-behavior: contain; box-shadow: 0 18px 48px rgba(25, 23, 36, 0.14);
+  }
+  .ix.side-collapsed [data-pane].is-zoomed { inset-block-start: calc(52px + var(--gap)); inset-inline-start: var(--gap); }
+  .ix [data-pane].is-zoomed .pane-head { position: sticky; inset-block-start: 0; background: var(--base); z-index: 1; }
+  .is-zoomed .pane-head { color: var(--fg); }
+  .zoom-btn[aria-pressed="true"] { background: var(--hover); color: var(--fg); }
+
+  /* ---------- phone: the sidebar becomes a top bar with a tab menu; panes stack ---------- */
   @media (max-width: 767px) {
-    .bar { align-items: stretch; }
-    .seg { padding-inline: 0.75rem; }
-    .seg-name { display: none; }
-    .seg-copy .copy-label, .seg-theme .theme-label { display: none; }
-    .seg-theme, .seg-copy, .seg-term { inline-size: 44px; justify-content: center; padding: 0; }
-    .js .seg-path { display: flex; }
-    .js .prompt { display: none; }
-    .js.prompt-open .prompt { display: flex; order: -1; flex: 1 0 100%; min-block-size: 44px; border-block-end: 1px solid var(--hl); background: var(--base); }
-    .js.prompt-open .seg-path { visibility: hidden; }
+    .window, .side-collapsed .window { display: block; }
+    .sidebar, .side-collapsed .sidebar {
+      position: sticky; inset-block-start: 0; z-index: 15; block-size: auto; overflow: visible;
+      background: var(--surface); border-block-end: 1px solid var(--rim);
+    }
+    .sidebar-top, .side-collapsed .sidebar-top { position: static; block-size: 48px; padding-inline: 6px 104px; gap: 4px; border: 0; }
+    .lights { display: none; }
+    #sidebar-toggle { margin-inline-start: 0; inline-size: 44px; block-size: 44px; }
+    .phone-title { display: block; flex: 1; font-weight: 600; font-size: 15px; color: var(--fg); text-decoration: none; }
+    /* closed: folded to zero height (still in the page, inert), never display: none */
+    .side-menu { max-block-size: 0; overflow: hidden; }
+    .menu-open .side-menu, .no-js .side-menu { max-block-size: calc(100dvh - 60px); overflow-y: auto; padding-block-end: 8px; }
+    .tabs { overflow: visible; padding-block: 0 4px; }
+    .tab { block-size: 44px; }
+    .side-contact { padding-block: 8px; }
+    .side-mail { display: inline-flex; align-items: center; min-block-size: 44px; }
+    .side-copy { inline-size: 44px; block-size: 44px; }
+    .sidebar-foot, .side-collapsed .sidebar-foot { position: absolute; inset-block-start: 2px; inset-inline-end: 4px; padding: 0; gap: 0; }
+    .theme-btn, .term-btn { inline-size: 44px; block-size: 44px; padding: 0; }
+    .panes, .side-collapsed .panes { padding: var(--gap) var(--gap) calc(var(--gap) + var(--term-h, 0px)); }
+    .page-pane, .side-collapsed .page-pane { min-block-size: calc(100dvh - 49px - 2 * var(--gap)); }
+    .pane-head { block-size: 34px; padding-inline: 14px; font-size: 13px; }
+    .page-body { padding: 0.5rem 1rem 2rem; }
+    /* games keep the full phone width they have today: their pane runs edge to edge */
+    .panes.is-game { padding-inline: 0; }
+    .is-game .page-pane { border-inline: 0; border-radius: 0; }
+    .term, .side-collapsed .term {
+      inset: auto 0 0 0; margin: 0; border-radius: 12px 12px 0 0; border-block-end: 0;
+      padding-block-end: env(safe-area-inset-bottom);
+    }
+    .prompt { border-radius: 0; }
     .prompt input { font-size: 1rem; }
   }
-  @media (min-width: 768px) {
-    .seg-term { display: none; }
+  /* touch screens of any width keep 44 px targets, as the live bar did */
+  @media (pointer: coarse) {
+    .tab { block-size: 44px; }
+    .icon-btn { inline-size: 44px; block-size: 44px; }
+    .side-collapsed .sidebar-foot { inset-block-start: 4px; }
+    .term-btn { padding-inline: 0; }
+    .side-mail { display: inline-flex; align-items: center; min-block-size: 44px; }
+    .term-head { block-size: 52px; }
+    .out-close { block-size: 44px; }
+    .icon-btn.term-close { inline-size: 44px; block-size: 44px; }
   }
 
   /* toast (also used by the halftone page) */
   .toast {
-    position: fixed; inset-block-end: calc(var(--bar-h) + 1rem + env(safe-area-inset-bottom)); inset-inline-start: 50%;
+    position: fixed; inset-block-end: calc(var(--term-h, 0px) + 1.5rem + env(safe-area-inset-bottom)); inset-inline-start: 50%;
     transform: translate(-50%, 0.5rem);
     background: var(--fg); color: var(--base);
     padding: 0.5rem 1rem; border-radius: 8px;
@@ -311,7 +373,6 @@
   .echo { display: flex; align-items: center; flex-wrap: wrap; color: var(--subtle); font-size: var(--fs-small); margin: 0 0 0.5rem; }
   .echo:not(:first-child) { margin-block-start: 2.75rem; }
   .last-login { color: var(--subtle); font-size: var(--fs-small); margin: 0 0 1rem; }
-  .last-login + .echo { margin-block-start: 0; }
   .cwd { color: var(--t-iris); }
   .cmd { color: var(--fg); }
 
@@ -349,86 +410,128 @@
   .chip:hover { background: var(--hover); color: var(--fg); }
   @media (pointer: coarse) { .chip { min-block-size: 44px; } }
 
-  /* ---------- home ---------- */
-  .role { font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem); font-weight: 500; margin: 0 0 0.5rem; }
+  /* ---------- home: the about pane (name, line, portrait, results, buttons) ---------- */
+  .hero { display: flex; flex-direction: column; min-block-size: calc(100dvh - 2 * var(--gap) - 56px); container-type: inline-size; }
+  .hero .pane-head { color: var(--fg); }
+  .hero { position: relative; }
+  .hero .last-login {
+    position: absolute; inset-block-start: 0; inset-inline-end: 16px; max-inline-size: calc(100% - 120px);
+    block-size: 40px; display: flex; align-items: center; margin: 0;
+    overflow: hidden; white-space: nowrap; font-size: var(--fs-small);
+  }
+  .hero .pane-body {
+    flex: 1; display: grid; align-content: center;
+    grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "intro me" "proof proof" "actions actions";
+    column-gap: clamp(2rem, 5cqw, 4.5rem);
+    padding: clamp(16px, 4vh, 48px) clamp(28px, 5.5vw, 96px) clamp(40px, 8vh, 88px);
+  }
+  .intro { grid-area: intro; align-self: center; min-inline-size: 0; }
+  .hero .name { font-size: clamp(2.5rem, 1.1rem + 3.7vw, 4.75rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1; margin: 0 0 1.25rem; }
+  .role { font-size: clamp(1.125rem, 0.85rem + 0.8vw, 1.625rem); font-weight: 500; line-height: 1.35; margin: 0 0 0.6rem; max-inline-size: 42ch; }
   .role a { color: var(--fg); text-decoration-color: var(--t-foam); }
   .role a:hover { color: var(--t-foam); }
-  .opener { font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem); line-height: 1.45; color: var(--t-rose); max-inline-size: 44ch; margin: 0; }
+  .opener { font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem); line-height: 1.45; color: var(--subtle); max-inline-size: 44ch; margin: 0; }
+  .hero .opener { font-size: 1rem; max-inline-size: none; }
 
-  .hero-grid {
-    display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-    grid-template-areas: "fetch proof";
-    gap: 2rem clamp(2rem, 5vw, 5rem); align-items: start;
-    margin-block-start: 2rem; max-inline-size: 76rem;
-  }
-  .hero-proof { grid-area: proof; }
-  .hero-fetch { grid-area: fetch; }
-  .fetch { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem clamp(1.25rem, 2.5vw, 2.5rem); align-items: start; }
-  .portrait-slot { inline-size: clamp(176px, 16vw, 232px); margin: 0; padding-block-start: 0.25rem; }
-  /* The portrait renders the way a terminal shows an image: big blocks first, then it resolves. */
+  /* The portrait sits beside the name. It renders the way a terminal shows an image: big blocks first, then it resolves. */
+  .portrait-slot { grid-area: me; inline-size: clamp(200px, 26cqw, 320px); margin: 0; }
   .portrait { position: relative; cursor: pointer; }
-  .portrait img, .portrait canvas { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; }
-  .portrait canvas { position: absolute; inset-block-start: 0.25rem; inset-inline-start: 0; image-rendering: pixelated; opacity: 0; pointer-events: none; }
+  .portrait > img, .portrait canvas { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; border-radius: 10px; }
+  /* The same photo cut into four planes (wallpaper, bench, robert, monitors) that shift a few
+     pixels apart on scroll. Each file carries 60 source px of overscan around the 440 px square,
+     so the offsets never show an edge. Hidden until all four have loaded; the flat photo sits under it. */
+  .portrait-layers { position: absolute; inset-block-start: 0; inset-inline: 0; aspect-ratio: 1; overflow: hidden; border-radius: 10px; opacity: 0; pointer-events: none; }
+  .portrait-layers.is-ready { opacity: 1; }
+  .portrait-layers img { position: absolute; inline-size: 127.2727%; block-size: 127.2727%; max-inline-size: none; inset-block-start: -13.6364%; inset-inline-start: -13.6364%; will-change: transform; }
+  .portrait canvas { position: absolute; inset-block-start: 0; inset-inline-start: 0; image-rendering: pixelated; opacity: 0; pointer-events: none; }
   .portrait.is-decoding canvas { opacity: 1; }
-  .portrait figcaption { margin-block-start: 0.5rem; font-size: var(--fs-small); color: var(--subtle); }
+
+  .proof {
+    grid-area: proof; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 3vw, 3rem);
+    margin: clamp(2.25rem, 7vh, 4rem) 0 0; padding: 0; list-style: none; max-inline-size: 66rem;
+  }
+  .proof li { display: flex; border-block-start: 1px solid var(--rim); }
+  .proof a { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; padding: 1rem 0 0.25rem; text-decoration: none; color: var(--fg); }
+  .proof .num { font-size: clamp(1.5rem, 0.8rem + 1.1vw, 2.25rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
+  .proof .lbl { font-size: 13px; line-height: 1.45; color: var(--subtle); }
+  .proof .go { display: inline-flex; align-items: center; margin-block-start: auto; padding-block-start: 0.5rem; font-size: 13px; color: var(--t-foam); text-decoration: underline; text-underline-offset: 0.22em; }
+  .proof a:hover .go { color: var(--fg); }
+  .go-chev, .row-chev {
+    display: inline-block; inline-size: 0.55em; block-size: 0.85em; margin-inline-start: 0.3em;
+    background: currentColor;
+    -webkit-mask: var(--chev) center / contain no-repeat; mask: var(--chev) center / contain no-repeat;
+  }
+  .hero .actions { grid-area: actions; gap: 0.6rem; margin: clamp(2rem, 5.5vh, 3.25rem) 0 0; }
+  .hero .btn { min-block-size: 46px; padding: 0 1.25rem; border-radius: 9px; font-size: 14px; }
+
+  /* ---------- home: the split below, one wide pane beside two stacked ones ---------- */
+  /* The two stacked slots (b over c) sit on the left, the tall slot a on the right. By default neofetch
+     is b, currently into is c and the path here is a. 36 percent balances the two columns from 1100 to 1680 px. */
+  .panes-split {
+    --split: 36;
+    display: grid; grid-template-columns: minmax(0, calc(var(--split) * 1%)) var(--gap) minmax(0, 1fr);
+    grid-template-areas: "b d a" "c d a"; row-gap: var(--gap); grid-template-rows: auto 1fr;
+  }
+  .panes-split > [data-slot="a"] { grid-area: a; }
+  .panes-split > [data-slot="b"] { grid-area: b; }
+  .panes-split > [data-slot="c"] { grid-area: c; }
+  .panes-split > [data-pane] { container-type: inline-size; }
+  .panes-split .prose { max-inline-size: none; }
+  .panes-split .prose p { margin: 0; }
+  .panes-split .prose p + p { margin-block-start: 1rem; }
+  .panes-split .prose > * { max-inline-size: 72ch; }
+  .fetch { margin-block-start: 0.25rem; max-inline-size: 60ch; }
   .fetch-host { font-weight: 600; margin: 0; color: var(--fg); }
   .fetch-host .u, .fetch-host .h { color: var(--t-iris); }
   .fetch-rule { color: var(--subtle); line-height: 1; margin: 0.25rem 0 0.5rem; overflow: hidden; white-space: nowrap; }
+  .fetch .kv { margin: 0; font-size: 14px; }
+  .fetch .kv > div { grid-template-columns: 9.5ch minmax(0, 1fr); }
   .swatches { display: flex; margin: 1rem 0 0; }
   .swatches i { inline-size: 2.4ch; block-size: 1.05em; background: var(--p0); }
   .swatches .s1 { background: var(--p1); } .swatches .s2 { background: var(--p2); }
   .swatches .s3 { background: var(--p3); } .swatches .s4 { background: var(--p4); }
   .swatches .s5 { background: var(--p5); } .swatches .s6 { background: var(--p6); }
   .swatches .s7 { background: var(--p7); }
-
-  .proof { display: grid; gap: 0.25rem; margin: 0; padding: 0; list-style: none; max-inline-size: 26.5rem; }
-  .proof a {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 1.5rem;
-    padding: 0.5rem 0.75rem; margin-inline: -0.75rem; border-radius: 8px;
-    text-decoration: none; color: var(--fg);
-  }
-  .proof a:hover { background: var(--hover); }
-  .proof .num { font-size: clamp(1.75rem, 1.1rem + 1.6vw, 2.25rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
-  .proof .lbl { grid-column: 1; font-size: var(--fs-small); color: var(--subtle); }
-  .proof .go {
-    grid-column: 2; grid-row: 1 / span 2; align-self: center;
-    display: inline-flex; align-items: center; gap: 0.125rem;
-    font-size: var(--fs-small); color: var(--t-foam); text-decoration: underline; text-underline-offset: 0.22em;
-  }
-  .go-chev, .row-chev {
-    display: inline-block; inline-size: 0.55em; block-size: 0.85em; margin-inline-start: 0.3em;
-    background: currentColor;
-    -webkit-mask: var(--chev) center / contain no-repeat; mask: var(--chev) center / contain no-repeat;
-  }
-  .hero-proof .actions { margin-block-start: 1.25rem; }
-
   .path { list-style: none; padding: 0; margin: 0; }
-  .path li { display: grid; grid-template-columns: 11ch minmax(0, 1fr); gap: 1ch; padding-block: 0.25rem; }
+  .path li { display: grid; grid-template-columns: 11ch minmax(0, 1fr); gap: 1ch; padding-block: 0.3rem; }
   .path .when { color: var(--subtle); }
 
-  @media (max-width: 899px) {
-    .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "proof" "fetch"; gap: 2.25rem; margin-block-start: 1rem; }
+  /* a narrow about pane (phone, or a 900 px window) puts the portrait above the name */
+  @container (max-width: 720px) {
+    .hero .pane-body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "me" "intro" "proof" "actions" "login"; }
+    .portrait-slot { inline-size: clamp(140px, 38cqw, 160px); margin-block-end: 1.25rem; }
+    .hero .last-login { position: static; grid-area: login; block-size: auto; max-inline-size: none; margin: 1.25rem 0 0; line-height: 1.5; white-space: normal; }
+  }
+  /* under 1100 px everything stacks in reading order */
+  @media (max-width: 1099px) {
+    .panes-split { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; grid-template-rows: none; }
+    .panes-split > [data-pane] { grid-area: auto; }
+  }
+  /* under 1280 px the three results stack as rows, so the longest number never spills its column */
+  @media (max-width: 1279px) {
+    .proof { grid-template-columns: minmax(0, 1fr); }
+    .proof a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; padding-block: 0.7rem; }
+    .proof .lbl { grid-column: 1; }
+    .proof .go { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; padding: 0; }
   }
   @media (max-width: 767px) {
-    .page-title.name { margin-block-end: 0.25rem; }
-    .role { margin-block-end: 0.25rem; }
+    .hero { min-block-size: 0; }
+    .hero .pane-body { padding: 6px 18px 24px; }
+    .panes-split .pane-body { padding: 6px 18px 24px; }
+    .hero .name { font-size: 2.375rem; margin-block-end: 0.75rem; }
+    .role { font-size: 1.125rem; }
     .opener { line-height: 1.4; }
-    .proof { gap: 0; max-inline-size: none; }
-    .proof a { min-block-size: 44px; padding-block: 0.25rem; column-gap: 1ch; }
-    .proof .num { font-size: 1.5rem; }
-    .proof .go-text { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .hero-proof .actions { margin-block-start: 0.75rem; }
-    .fetch { grid-template-columns: 116px minmax(0, 1fr); column-gap: 1rem; row-gap: 0; align-items: end; }
-    .portrait-slot { inline-size: 116px; grid-row: 1 / span 2; padding-block-start: 0; }
-    .portrait canvas { inset-block-start: 0; }
-    .portrait figcaption { display: none; }
-    .fetch-info { display: contents; }
-    .fetch-host { grid-column: 2; grid-row: 1; align-self: end; }
-    .fetch-rule { grid-column: 2; grid-row: 2; align-self: start; }
-    .fetch .kv, .fetch .swatches { grid-column: 1 / -1; }
-    .fetch .kv { margin-block-start: 1rem; }
+    .hero .opener { font-size: 0.9375rem; }
     .kv > div { grid-template-columns: 9ch minmax(0, 1fr); }
-    .fetch .kv { font-size: 0.875rem; }
+    .proof { margin-block-start: 1.25rem; }
+    .proof a { padding-block: 0.5rem; min-block-size: 44px; column-gap: 1ch; }
+    .proof .num { font-size: 1.375rem; }
+    .proof .lbl { font-size: 12.5px; line-height: 1.4; }
+    .proof .go-text { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .proof .go-chev { inline-size: 0.6rem; block-size: 0.9rem; }
+    .hero .actions { margin-block-start: 1.25rem; }
+    .fetch .kv { font-size: 13.5px; }
+    .fetch .kv > div { grid-template-columns: 9ch minmax(0, 1fr); }
     .path li { grid-template-columns: minmax(0, 1fr); gap: 0; }
   }
 

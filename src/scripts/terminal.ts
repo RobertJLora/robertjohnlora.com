@@ -2,6 +2,7 @@
 // clock and copy action on top of plain links.
 import quoteGroups from '../data/quotes.json';
 import { CASES } from '../data/cases';
+import { initPaneLayout } from './pane-layout';
 
 const root = document.documentElement;
 const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s);
@@ -66,6 +67,44 @@ if (portrait) {
   };
   if (img.complete) decode(); else img.addEventListener('load', decode, { once: true });
   portrait.addEventListener('click', decode);
+
+  /* The photo's four planes drift a few pixels apart as the page scrolls: wallpaper least,
+     monitors most. A fine pointer adds a small sideways drift. Reduced motion keeps it still. */
+  const stage = portrait.querySelector<HTMLElement>('[data-portrait-layers]');
+  const planes = stage ? [...stage.querySelectorAll<HTMLImageElement>('img')] : [];
+  if (stage && planes.length) {
+    const rates = [0.15, 0.35, 0.65, 1];
+    const loaded = (el: HTMLImageElement) => (el.complete && el.naturalWidth
+      ? Promise.resolve()
+      : new Promise<void>((res, rej) => {
+          el.addEventListener('load', () => res(), { once: true });
+          el.addEventListener('error', () => rej(), { once: true });
+        })).then(() => el.decode?.().catch(() => {}));
+    Promise.all(planes.map(loaded)).then(() => {
+      stage.classList.add('is-ready');
+      if (reduceMotion.matches) return;
+      let x = 0, tx = 0, queued = false;
+      const paint = () => {
+        queued = false;
+        const size = stage.offsetWidth;
+        const rise = Math.min(20, size * 0.12);
+        const start = Math.max(0, stage.getBoundingClientRect().top + scrollY - innerHeight);
+        const p = Math.min(1, Math.max(0, (scrollY - start) / (innerHeight * 0.35)));
+        x += (tx - x) * 0.12;
+        planes.forEach((el, i) => {
+          el.style.transform = `translate3d(${(-x * size * 0.025 * rates[i]).toFixed(2)}px, ${(-p * rise * rates[i]).toFixed(2)}px, 0)`;
+        });
+        if (Math.abs(tx - x) > 0.002) queue();
+      };
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+      addEventListener('scroll', queue, { passive: true });
+      addEventListener('resize', queue);
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        addEventListener('pointermove', (e) => { tx = (e.clientX / innerWidth) * 2 - 1; queue(); }, { passive: true });
+      }
+      queue();
+    }).catch(() => {});
+  }
 }
 
 /* ---------- Proof numbers count up once, like a command printing its result ---------- */
@@ -141,31 +180,31 @@ async function copyEmail(): Promise<boolean> {
   return ok;
 }
 
-/* ---------- tabs: fade the edge when the strip scrolls, keep the active tab in view ---------- */
-const tabs = $('.tabs');
-function paintTabFade() {
-  if (!tabs) return;
-  const max = tabs.scrollWidth - tabs.clientWidth;
-  if (max <= 1) { tabs.removeAttribute('data-fade'); return; }
-  const atStart = tabs.scrollLeft <= 1;
-  const atEnd = tabs.scrollLeft >= max - 1;
-  tabs.dataset.fade = atStart ? 'end' : atEnd ? 'start' : 'both';
+/* ---------- sidebar: the button hides or shows the tabs; on a phone it opens the tab menu ---------- */
+// Closed, the tabs are clipped (desktop) or folded to zero height (phone): still in the page, made inert
+// so their links stay out of the keyboard order. The state lives on <html> so --title-h follows it.
+const sideToggle = $<HTMLButtonElement>('#sidebar-toggle');
+const sideMenu = $('#side-menu');
+function syncSidebar() {
+  const open = narrow.matches ? root.classList.contains('menu-open') : !root.classList.contains('side-collapsed');
+  sideToggle?.setAttribute('aria-expanded', String(open));
+  if (sideMenu) sideMenu.inert = !open;
 }
-if (tabs) {
-  const active = tabs.querySelector<HTMLElement>('[aria-current="page"]');
-  if (active && tabs.scrollWidth > tabs.clientWidth) {
-    tabs.scrollLeft = active.offsetLeft - (tabs.clientWidth - active.offsetWidth) / 2;
-  }
-  paintTabFade();
-  tabs.addEventListener('scroll', paintTabFade, { passive: true });
-  addEventListener('resize', paintTabFade);
-  document.fonts?.ready.then(paintTabFade);
-}
+sideToggle?.addEventListener('click', () => {
+  if (narrow.matches) root.classList.toggle('menu-open');
+  else root.classList.toggle('side-collapsed');
+  syncSidebar();
+});
+narrow.addEventListener('change', syncSidebar);
+syncSidebar();
 
-/* ---------- keep the window's bottom padding equal to the fixed bar (it grows when the phone prompt opens) ---------- */
-const bar = $('.bar');
-if (bar && 'ResizeObserver' in window) {
-  new ResizeObserver(() => root.style.setProperty('--bar-real', `${bar.getBoundingClientRect().height}px`)).observe(bar);
+/* ---------- homepage panes: swap, resize, zoom, reset ---------- */
+initPaneLayout();
+
+/* ---------- keep the content's bottom padding equal to the open command pane ---------- */
+const term = $('#term');
+if (term && 'ResizeObserver' in window) {
+  new ResizeObserver(() => root.style.setProperty('--term-h', `${term.getBoundingClientRect().height}px`)).observe(term);
 }
 
 /* ---------- skip link: focus the content, nothing else ---------- */
@@ -272,6 +311,7 @@ function print(cmd: string, ...nodes: Node[]) {
   if (!out || !outBody || !outEcho) return;
   outEcho.replaceChildren(el('span', 'cwd', cwd), el('span', 'chev'), el('span', 'cmd', cmd));
   outBody.replaceChildren(...nodes);
+  if (!root.classList.contains('prompt-open')) setPromptOpen(true);
   out.classList.add('is-open');
   if (outClose) outClose.hidden = false;
   outBody.scrollTop = 0;
@@ -566,7 +606,7 @@ if (input) {
   input.addEventListener('keypress', (e) => e.stopPropagation());
 }
 
-/* phone: the >_ button opens the prompt as its own row */
+/* the >_ button (or typing) opens the command pane; its close button or Escape closes it */
 function setPromptOpen(open: boolean, returnFocus = false) {
   root.classList.toggle('prompt-open', open);
   termToggle?.setAttribute('aria-expanded', String(open));
@@ -574,7 +614,7 @@ function setPromptOpen(open: boolean, returnFocus = false) {
   else if (returnFocus) termToggle?.focus({ preventScroll: true });
 }
 termToggle?.addEventListener('click', () => setPromptOpen(!root.classList.contains('prompt-open')));
-narrow.addEventListener('change', () => setPromptOpen(false));
+$('#term-close')?.addEventListener('click', () => { closeOutput(); setPromptOpen(false, true); });
 
 /* clicks on command chips in the output */
 document.addEventListener('click', (e) => {
@@ -591,7 +631,7 @@ document.addEventListener('click', (e) => {
   }
 });
 
-/* keys anywhere: Esc closes the output; with nothing focused, typing starts a command */
+/* keys anywhere: Esc closes the output; with nothing focused, typing opens the command pane and starts a command */
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && out?.classList.contains('is-open')) {
     closeOutput();
@@ -600,13 +640,13 @@ document.addEventListener('keydown', (e) => {
   if (onGamePage || e.metaKey || e.ctrlKey || e.altKey || e.isComposing || e.defaultPrevented) return;
   const active = document.activeElement;
   if (active && active !== document.body && active !== main) return;
-  if (!input || !isPromptVisible()) return;
+  if (!input) return;
   if (e.key === '/') {
     e.preventDefault();
-    input.focus({ preventScroll: true });
+    setPromptOpen(true);
   } else if (e.key.length === 1 && /[a-z?]/i.test(e.key)) {
     e.preventDefault();
-    input.focus({ preventScroll: true });
+    setPromptOpen(true);
     input.value += e.key;
   }
 });
