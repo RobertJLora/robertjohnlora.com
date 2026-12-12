@@ -8,8 +8,10 @@ const games = [
   ['updates','Name that Google update','Trivia','Identify the algorithm from a clue or put four updates in order.'],
 ];
 ---
-<Layout title="Playground" description="Five small search games by Robert Lora. Play as Googlebot, guess the daily word, or test your SEO instincts." currentSlug="play">
-  <h1 class="page-title">Playground</h1>
+<Layout title="Playground"
+  seoTitle="5 Free SEO Games for Search Marketers | Robert Lora"
+  description="Five browser games for search marketers. Manage a crawl budget, compare keyword volumes, guess a daily word or test your Google update knowledge." currentSlug="play">
+  <h1 class="page-title">SEO playground</h1>
   <p class="lede">I spend most days trying to figure out what Google does. Sometimes I turn it into a game.</p>
   <ul class="games">
     {games.map(([slug,name,genre,desc])=><li><a href={'/play/'+slug+'/'}>

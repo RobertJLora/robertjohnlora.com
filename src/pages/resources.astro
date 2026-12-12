@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 interface Res { name: string; href: string; desc: string; descLink?: { before: string; text: string; href: string; after: string } }
 const groups: { title: string; items: Res[] }[] = [
   {
-    title: 'SEO writing',
+    title: 'SEO blogs I read',
     items: [
       { name: 'ahrefs blog', href: 'https://ahrefs.com/blog', desc: 'data-driven SEO research from the tool I pull most of my keyword and backlink data from' },
       { name: 'search engine land', href: 'https://searchengineland.com', desc: 'where I first hear about most algorithm updates' },
@@ -72,14 +72,15 @@ const groups: { title: string; items: Res[] }[] = [
 
 <Layout
   title="SEO & AI Resources"
-  description="Curated SEO and AI resources: blogs, newsletters, podcasts, and tools. The information diet that keeps Robert Lora current on search and AI."
+  seoTitle="SEO & AI Search Resources I Use | Robert Lora"
+  description="My guide to enterprise SEO, plus the writers, newsletters, podcasts and tools I use to keep up with Google, AI search and technical SEO."
   currentSlug="resources"
 >
   <nav class="switch" aria-label="notes">
     <a href="/resources/" aria-current="page">Resources</a>
     <a href="/quotes/">Quotes</a>
   </nav>
-  <h1 class="page-title">Notes</h1>
+  <h1 class="page-title">SEO and AI search resources</h1>
   <p class="lede">Things I've written and the people and tools I return to.</p>
 
   <section class="res-group" aria-labelledby="own-writing">

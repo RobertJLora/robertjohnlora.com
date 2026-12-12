@@ -5,6 +5,7 @@ const caseIndex = CASES.map(({slug,name,hint,industry})=>({slug,name,hint,indust
 
 interface Props {
   title: string;
+  seoTitle?: string;
   description?: string;
   image?: string;
   currentSlug?: string;
@@ -24,7 +25,7 @@ const fullImageUrl = pageImage.startsWith('http') ? pageImage : `${siteUrl}${pag
 // so sub-pages like /play/surge/ must not take their canonical from it.
 const pagePath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const pageUrl = `${siteUrl}${pagePath}`;
-const fullTitle = isHomepage ? 'Robert Lora | Director of SEO at uSERP' : `${title} | Robert Lora`;
+const fullTitle = Astro.props.seoTitle ?? `${title} | Robert Lora`;
 
 // The tabs are the only section navigation. Each one is a real page.
 const tabs = [
@@ -83,7 +84,6 @@ const EMAIL = 'rjlora@gmail.com';
 
     <!-- Primary Meta Tags -->
     <title>{fullTitle}</title>
-    <meta name="title" content={fullTitle} />
     <meta name="description" content={pageDescription} />
     <meta name="author" content="Robert Lora" />
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />

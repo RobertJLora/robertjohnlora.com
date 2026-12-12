@@ -11,14 +11,16 @@ const work = [
 ].map(row=>({...row, href:"/case-studies/#"+row.slug}));
 const email = 'mailto:rjlora@gmail.com?subject=SEO%20question&body=Hi%20Robert%2C%0A%0AOur%20site%20is%20%0A%0AThe%20question%20we%27re%20trying%20to%20answer%20is%20';
 ---
-<Layout title="Robert Lora" description="I lead SEO at uSERP. Explore search growth, digital PR campaigns and AI search audits." currentSlug="about-me" isHomepage={true}>
+<Layout title="Robert Lora"
+  seoTitle="Robert Lora | SEO & GEO Consultant"
+  description="I help buyers find you on Google and in ChatGPT. See 20 SEO case studies, including how two sites reached 1.63M estimated organic visits a year." currentSlug="about-me" isHomepage={true}>
   <section class="pane welcome" aria-labelledby="promise">
     <header class="pane-head"><span class="pane-label">about</span><button hidden data-js-only type="button" class="shortcut" data-palette aria-label="Find a page or action" aria-keyshortcuts="Meta+k Control+k">Find <kbd>⌘K</kbd></button><button hidden data-js-only type="button" class="shortcut" data-cmd="help" aria-label="Show terminal commands">&gt;<span class="terminal-mark" aria-hidden="true">_</span> help</button></header>
     <div class="opening">
       <div class="pitch">
-        <p class="byline"><b>Robert Lora</b> <span>/</span> Director of SEO at <a href="https://userp.io/">uSERP</a></p>
+        <p class="byline"><b>Robert Lora</b> <span>/</span> SEO & AI Search Strategist</p>
         <h1 id="promise">I help buyers find you<br/> before they know<br/> your name.<i class="terminal-mark" aria-hidden="true"></i></h1>
-        <p class="explain">I show marketing teams where competitors beat them on Google and in <a href="/case-studies/#ai">ChatGPT</a>, and which pages to fix first.</p>
+        <p class="explain">I show you where competitors beat you on Google and in <a href="/case-studies/#ai">ChatGPT</a>, and which pages to fix first.</p>
         <div class="talk">
           <a class="action" href={email}>Talk about your site <span aria-hidden="true">↗</span></a>
           <a class="jump" href="#work">See the work <span aria-hidden="true">↓</span></a>
@@ -30,7 +32,7 @@ const email = 'mailto:rjlora@gmail.com?subject=SEO%20question&body=Hi%20Robert%2
         </figure>
       </div>
       <section id="work" aria-labelledby="selected">
-        <div class="section-title"><h2 id="selected">Selected results</h2><a href="/case-studies/">All cases <span aria-hidden="true">→</span></a></div>
+        <div class="section-title"><h2 id="selected">SEO results</h2><a href="/case-studies/">See all case studies <span aria-hidden="true">→</span></a></div>
         {work.map(({slug,metric,title,href})=>(
           <details class="study" name="selected" id={slug}>
             <summary><span class="when">{metric}</span><span>{title}</span><span class="plus" aria-hidden="true">+</span></summary>
@@ -106,7 +108,7 @@ const email = 'mailto:rjlora@gmail.com?subject=SEO%20question&body=Hi%20Robert%2
     </section>
     <div class="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-label="resize panes" aria-valuemin="32" aria-valuemax="72" aria-valuenow="36"></div>
   </div>
-  <section class="pane closing"><h2>What are you trying to figure out?</h2>
+  <section class="pane closing"><h2>Where are buyers finding your competitors?</h2>
     <p>Send me your URL and one question about your site.</p>
     <a class="action" href={email}>Email Robert ↗</a> <a href="https://linkedin.com/in/robert-john-lora">LinkedIn ↗</a>
   </section>

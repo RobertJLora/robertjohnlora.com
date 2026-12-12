@@ -20,12 +20,13 @@ const groups = [
 ];
 ---
 <Layout title="SEO case studies" currentSlug="case-studies"
-  description="Explore Robert Lora’s SEO work, from growing two sites to 1.63 million estimated annual organic visits to tracing where AI answers send buyers.">
-  <h1 class="page-title">Selected work</h1>
+  seoTitle="SEO, AI Search & Digital PR Case Studies | Robert Lora"
+  description="20 SEO case studies from Robert Lora, including two sites that reached 1.63M estimated annual organic visits and a technical fix for Canadian guides.">
+  <h1 class="page-title">SEO case studies</h1>
   <section id="portfolio" aria-labelledby="hero-stat">
     <div class="summary">
-      <h2 id="hero-stat">359K → 1.63M</h2>
-      <p class="subject">Annual organic traffic grew 4.5× across two sites.</p>
+      <p class="hero-metric">359K → 1.63M</p>
+      <h2 id="hero-stat" class="subject">Annual organic traffic grew 4.5× across two sites.</h2>
       <p>I led off-page SEO and digital PR for NameChk and ChamberofCommerce.org at Wired Rhino. From 2019 to 2023, they gained an estimated 1.27 million organic visits a year.</p>
       <a class="btn btn-primary" href="/quick-links/">Talk about your site ↗</a>
     </div>
@@ -79,9 +80,9 @@ const groups = [
 </Layout>
 <style>
   #portfolio{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;margin-top:clamp(1.7rem,3vw,3rem)}
-  .summary h2,.subject,.numbers strong{font:680 clamp(2.2rem,4.7vw,4.6rem)/1.08 Geist,system-ui,sans-serif;letter-spacing:-.048em;color:var(--t-foam)}
+  .hero-metric,.subject,.numbers strong{font:680 clamp(2.2rem,4.7vw,4.6rem)/1.08 Geist,system-ui,sans-serif;letter-spacing:-.048em;color:var(--t-foam)}
   .subject{font-size:clamp(1.4rem,2.28vw,2.25rem);color:var(--bright);margin:.35em 0 .58em;letter-spacing:-.035em;text-wrap:balance}
-  .summary p:not(.subject),.method p{font-size:.96rem;line-height:1.6;color:var(--muted);max-width:70ch}
+  .summary p:not(.hero-metric),.method p{font-size:.96rem;line-height:1.6;color:var(--muted);max-width:70ch}
   .summary a{margin-top:1.4rem}
   figcaption,.method summary,figure a,.source,.date{font-size:.85rem;color:var(--muted)}
   .ask{display:inline-block;color:var(--peach);padding-block:.8rem;text-underline-offset:.25rem}

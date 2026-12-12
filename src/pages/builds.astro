@@ -3,9 +3,10 @@ import Layout from '../layouts/Layout.astro';
 
 interface Credit { label: string; href: string }
 interface Build { name: string; desc: string; href?: string; credit?: Credit }
-const groups: { dir: string; note: string; items: Build[] }[] = [
+const groups: { dir: string; heading?: string; note: string; items: Build[] }[] = [
   {
     dir: 'featured',
+    heading: 'Featured projects',
     note: 'Three tools you can try or inspect.',
     items: [
       { name: 'Umbra', href: '/umbra/', desc: 'A Chrome extension that gives local AI agents browser tools while keeping each session in its own tabs. Available on the Chrome Web Store.' },
@@ -15,6 +16,7 @@ const groups: { dir: string; note: string; items: Build[] }[] = [
   },
   {
     dir: 'agents',
+    heading: 'AI agents',
     note: 'Research tools and review workflows.',
     items: [
       { name: 'AI citation research', desc: 'Finds pages ChatGPT and Gemini cite for questions about SEO agencies. An initial batch sampled 590 pages and identified 367 worth considering for outreach.' },
@@ -92,11 +94,12 @@ const uses: { head: string; items: Use[] }[] = [
 
 <Layout
   title="Builds"
-  description="Tools, research workflows, and games I've built. Explore Umbra, mdw, MD View, and the SEO research behind my work."
+  seoTitle="SEO Tools, AI Workflows & Side Projects | Robert Lora"
+  description="My SEO tools, AI research workflows and side projects include a Chrome extension, two Markdown readers and a handful of games for search marketers."
   currentSlug="builds"
 >
   <div class="builds">
-  <h1 class="page-title">Builds</h1>
+  <h1 class="page-title">Tools and projects I’ve built</h1>
   <p class="lede">I build tools to make research and everyday work easier. Some solve SEO problems. Others are just fun to use.</p>
   <p class="actions"><a class="btn btn-primary" href="/case-studies/#ai">See the AI citation work</a><a class="btn" href="/play/">Try a game</a></p>
 
@@ -111,7 +114,7 @@ const uses: { head: string; items: Use[] }[] = [
 
   {groups.map((g) => (
     <section class="b-group" id={g.dir} aria-labelledby={`dir-${g.dir}`}>
-      <h2 class="b-dir" id={`dir-${g.dir}`}>{g.dir.replaceAll('-', ' ')}<span class="b-total">{g.items.length}</span></h2>
+      <h2 class="b-dir" id={`dir-${g.dir}`}>{g.heading ?? g.dir.replaceAll('-', ' ')}<span class="b-total">{g.items.length}</span></h2>
       <p class="b-note">{g.note}</p>
       <ul class="ls-list">
         {g.items.map((b) => (
