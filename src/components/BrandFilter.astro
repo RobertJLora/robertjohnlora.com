@@ -1,19 +1,24 @@
 ---
-const options = [
+interface Props { mode: 'indexing' | 'education' }
+const regional = Astro.props.mode === 'indexing';
+const options = regional ? [
+  {id:'impressions',label:'Impressions',before:386,after:8844},
+  {id:'clicks',label:'Clicks',before:5,after:58},
+] : [
   {id:'variants',label:'Name + variants',before:381,after:827},
   {id:'exact',label:'Exact name only',before:1286,after:1834},
 ];
 ---
 <fieldset>
-  <legend>Which brand searches should we exclude?</legend>
+  <legend>{regional ? 'What changed after the fix?' : 'Which brand searches should we exclude?'}</legend>
   <div class="choices">
-    {options.map(({id,label},i)=><label><input type="radio" name="exclude" value={id} checked={i===0}/>{label}</label>)}
+    {options.map(({id,label},i)=><label><input type="radio" name={regional ? 'regional' : 'exclude'} value={id} checked={i===0}/>{label}</label>)}
   </div>
   <div aria-live="polite" aria-atomic="true">
     {options.map(({id,before,after})=><div class={'result '+id}>
-      <div class="metric"><strong>+{Math.round(100*(after/before-1))}%</strong> {after-before} more clicks</div>
+      <div class="metric"><strong>{regional ? (after/before).toFixed(id==="clicks" ? 1 : 0)+'×' : '+'+Math.round(100*(after/before-1))+'%'}</strong> {(after-before).toLocaleString('en-US')} more {id==='impressions' ? 'impressions' : 'clicks'}</div>
       <div class="graph">
-        {[before,after].map((n,i)=><div class="row"><span>{2025+i}</span><span class="rail"><i style={'width:'+n/20+'%'}></i></span><b>{n.toLocaleString('en-US')}</b></div>)}
+        {[before,after].map((n,i)=><div class="row"><span>{regional ? ['Before','After'][i] : 2025+i}</span><span class="rail"><i style={'width:'+n/(regional ? after/100 : 20)+'%'}></i></span><b>{n.toLocaleString('en-US')}</b></div>)}
       </div>
     </div>)}
   </div>
@@ -28,10 +33,10 @@ const options = [
   label:has(:checked){color:var(--peach);background:color-mix(in srgb,var(--peach) 11%,transparent);border-color:transparent}
   label:has(:focus-visible){outline:2px solid var(--t-foam);outline-offset:3px}
   .result{display:none;grid-template-columns:16ch minmax(0,1fr);align-items:center;gap:1em}
-  fieldset:has([value="variants"]:checked) .variants,fieldset:has([value="exact"]:checked) .exact{display:grid}
+  fieldset:has([value="impressions"]:checked) .impressions,fieldset:has([value="clicks"]:checked) .clicks,fieldset:has([value="variants"]:checked) .variants,fieldset:has([value="exact"]:checked) .exact{display:grid}
   .metric{color:var(--muted);font-size:.88rem}
   strong{display:block;font:680 2.45rem/1.1 Geist,system-ui,sans-serif;letter-spacing:-.05em;color:var(--t-foam)}
-  .row{display:grid;grid-template-columns:4ch 1fr 5ch;align-items:center;gap:1em;font-size:.88rem;margin:.32rem 0}
+  .row{display:grid;grid-template-columns:6ch 1fr 5ch;align-items:center;gap:1em;font-size:.88rem;margin:.32rem 0}
   b{text-align:right;font-weight:550}
   .rail{background:var(--rim)}
   i{display:block;height:.65rem;background:var(--t-iris);transform-origin:left}

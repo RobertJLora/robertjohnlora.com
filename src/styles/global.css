@@ -643,3 +643,25 @@
     .page-title {font-size:clamp(2rem,8vw,3rem)}
   }
 }
+
+/* Search reuses the site's docked terminal. */
+.shortcut kbd {font:inherit;margin-left:.2em;color:var(--peach)}
+.shortcut[data-palette]{min-height:38px}
+.finder,.finding #prompt,.finding #out{display:none}
+.finding .finder{display:block}
+.finder .prompt{border-radius:0}
+.finder .prompt input:focus::placeholder{color:var(--muted)}
+#matches{position:relative;overflow-y:auto;overscroll-behavior:contain;max-height:min(37dvh,19.5rem);padding:.35rem}
+#matches:empty{display:none}
+#matches [role=option]{display:flex;align-items:center;justify-content:space-between;gap:1em;min-height:44px;padding:.65rem var(--pad-x);border-radius:6px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+#matches small{font-size:.77rem;color:var(--muted)}
+#matches [role=option]:hover{background:var(--hover)}
+#matches [aria-selected=true]{background:color-mix(in srgb,var(--peach) 12%,transparent);color:var(--peach)}
+#find-status:not(:empty){padding:1rem var(--pad-x);color:var(--muted)}
+@media(max-width:600px){.shortcut kbd{display:none}.finder .prompt input{font-size:1rem}#matches [role=option]{font-size:.88rem}}
+@media(prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto; }
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:145ms}
+  .sidebar{view-transition-name:portfolio-sidebar}
+  .tab{transition:color .14s,background-color .14s}
+}

@@ -1,7 +1,8 @@
 // The terminal layer. Every page works without it; this adds the prompt, theme toggle,
 // clock and copy action on top of plain links.
 import quoteGroups from '../data/quotes.json';
-import { CASES } from '../data/cases';
+import type { CaseStudy } from '../data/cases';
+import { setupFind } from './find';
 import { initPaneLayout } from './pane-layout';
 
 const root = document.documentElement;
@@ -163,6 +164,9 @@ const EXTERNAL: Record<string, string> = {
   'mdw-source': 'https://github.com/RobertJLora/mdw',
   'mdview-source': 'https://github.com/RobertJLora/mdview',
 };
+// Ship only the search index to other pages, not the full case reports.
+const CASES: Pick<CaseStudy, 'slug'|'name'|'industry'|'hint'>[] =
+  JSON.parse(document.getElementById('find')?.dataset.cases ?? '[]');
 const CASE_SLUGS = CASES.map((c) => c.slug);
 const CASE_ALIAS: Record<string, string> = {
   'chamber-of-commerce': 'chamber', chamberofcommerce: 'chamber', bigc: 'bigcommerce',
@@ -258,7 +262,7 @@ function helpOut(): Node[] {
   const g = el('div', 'help-grid');
   ([
     ['work', 'case studies with the real numbers'],
-    ['builds', "what I've built with claude code"],
+    ['builds', 'my tools and research projects'],
     ['umbra', 'the chrome extension I shipped'],
     ['mdw', 'live markdown in the terminal, open source'],
     ['mdview', 'a native mac markdown viewer, open source'],
@@ -270,6 +274,7 @@ function helpOut(): Node[] {
     ['open linkedin', 'open a link in a new tab'],
     ['theme day', 'switch to the light theme'],
     ['fortune', 'a random quote'],
+    ['robots.txt', 'for curious humans'],
     ['history', 'what you ran so far'],
     ['clear', 'close this output'],
   ] as [string, string][]).forEach(([c, d]) => g.append(chip(c), el('span', '', d)));
@@ -318,6 +323,20 @@ function run(raw: string) {
   const a0 = rest[0] || '';
 
   // easter eggs
+  if (w0 === 'robots.txt') {
+    return print(cmd,line('User-agent: curious humans'),line('Allow: /play/','out-ok'),
+      row(chip('play crawl','Try a crawl'),chip('fortune','Pick a quote')));
+  }
+  if (w0 === 'miami') {
+    return print(cmd,line('Miami → Montenegro → SEO. I learned search by getting lost.'),row(chip('salsa','Count me in'),linkChip('/#path-title','Read the story')));
+  }
+  if (w0 === 'pixel' && portrait) {
+    portrait.click();
+    setPromptOpen(false);
+    frame?.scrollIntoView({block:'center'});
+    return;
+  }
+
   if (w0 === 'sudo') {
     if (/^hire robert( lora)?$/.test(arg)) {
       return print(cmd, line('[sudo] permission granted.', 'out-ok'), line('the fastest path is email. he answers.'),
@@ -526,7 +545,7 @@ if (input) {
 function setPromptOpen(open: boolean, returnFocus = false) {
   root.classList.toggle('prompt-open', open);
   termToggle?.setAttribute('aria-expanded', String(open));
-  if (open) input?.focus({ preventScroll: true });
+  if (open && !term?.classList.contains('finding')) input?.focus({ preventScroll: true });
   else if (returnFocus) termToggle?.focus({ preventScroll: true });
 }
 termToggle?.addEventListener('click', () => setPromptOpen(!root.classList.contains('prompt-open')));
@@ -572,3 +591,23 @@ document.querySelectorAll<HTMLElement>('[data-js-only]').forEach((n) => { n.hidd
 
 console.log("%chey, you're curious. i like that.", 'color:#c4a7e7');
 console.log(EMAIL);
+
+setupFind([
+  {label:'Selected work',kind:'Page',keywords:'results case studies SEO portfolio',action:()=>go(ROUTES.work)},
+  {label:'Talk about your site',kind:'Contact',keywords:'hire email questions',action:()=>go(ROUTES.contact)},
+  {label:'Copy email address',kind:'Action',action:()=>{void copyEmail()}},
+  {label:'About Robert',kind:'Page',keywords:'home',action:()=>go('/')},
+  {label:'Notes and resources',kind:'Page',keywords:'writing',action:()=>go(ROUTES.notes)},
+  {label:'Builds',kind:'Page',keywords:'projects tools',action:()=>go(ROUTES.builds)},
+  {label:'Playground',kind:'Page',keywords:'games',action:()=>go(ROUTES.play)},
+  ...CASES.map(c=>({label:c.name,kind:'Case',keywords:c.slug+' '+c.hint+' '+c.industry,action:()=>go('/case-studies/#'+c.slug)})),
+  ...['umbra','mdw','mdview','quotes'].map(key=>({label:key,kind:'Page',action:()=>go(ROUTES[key])})),
+  ...GAMES.map(key=>({label:key,kind:'Game',action:()=>go(gameUrl(key))})),
+  {label:'Switch theme',kind:'Action',keywords:'dark light night day',action:()=>themeBtn?.click()},
+  {label:'Show terminal commands',kind:'Action',keywords:'help',action:()=>run('help')},
+  {label:'Surprise me',kind:'Action',keywords:'secret easter egg',action:()=>run(Math.random()>.5?'robots.txt':'miami')},
+  ...(portrait?[{label:'Toggle pixel portrait',kind:'Action',keywords:'photo',action:()=>run('pixel')}]:[]),
+], show=>{
+  if(show) { typingRun++;closeOutput(); }
+  setPromptOpen(show);
+});

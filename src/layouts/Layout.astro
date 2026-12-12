@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { CASES } from '../data/cases';
+const caseIndex = CASES.map(({slug,name,hint,industry})=>({slug,name,hint,industry}));
 
 interface Props {
   title: string;
@@ -236,7 +238,7 @@ const EMAIL = 'rjlora@gmail.com';
           <div class="pane page-pane">
             <header class="pane-head">
               <span class="pane-label">{paneLabel}</span>
-              <button hidden data-js-only type="button" class="shortcut" data-cmd="help" aria-label="Show terminal commands">&gt;<span class="terminal-mark" aria-hidden="true">_</span> help</button>
+              <button hidden data-js-only type="button" class="shortcut" data-palette aria-label="Find a page or action" aria-keyshortcuts="Meta+k Control+k">Find <kbd>⌘K</kbd></button><button hidden data-js-only type="button" class="shortcut" data-cmd="help" aria-label="Show terminal commands">&gt;<span class="terminal-mark" aria-hidden="true">_</span> help</button>
             </header>
             <div class="pane-body page-body"><slot /></div>
           </div>
@@ -253,6 +255,14 @@ const EMAIL = 'rjlora@gmail.com';
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
           </button>
         </header>
+        <div class="finder">
+          <div class="prompt">
+            <label for="find" class="ps1">find<span class="chev" aria-hidden="true"></span></label>
+            <input data-cases={JSON.stringify(caseIndex)} id="find" role="combobox" aria-label="Find a page, case or action" aria-expanded="false" aria-autocomplete="list" aria-controls="matches" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Search pages, cases and actions" />
+          </div>
+          <div id="matches" role="listbox" aria-label="Matches"></div>
+          <div role="status" id="find-status"></div>
+        </div>
         <div class="out" id="out">
           <div class="out-body" id="out-body" aria-live="polite"></div>
         </div>

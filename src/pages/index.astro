@@ -6,14 +6,14 @@ import '../styles/home.css';
 import { series } from '../data/traffic';
 const work = [
   {slug:'portfolio', metric:'359K → 1.63M', title:'Estimated annual organic visits across two sites'},
-  {slug:'press', metric:'6,323 links', title:'From 328 campaigns, including coverage in The New York Times'},
-  {slug:'education', metric:'+117% YoY', title:'Google clicks excluding brand searches, Aug–Nov 2026'}
+  {slug:'saas', metric:'2× in 6 months', title:'Estimated non-branded organic traffic for a B2B SaaS company'},
+  {slug:'indexing', metric:'23×', title:'Google impressions for Canadian guides after a technical fix'}
 ].map(row=>({...row, href:"/case-studies/#"+row.slug}));
 const email = 'mailto:rjlora@gmail.com?subject=SEO%20question&body=Hi%20Robert%2C%0A%0AOur%20site%20is%20%0A%0AThe%20question%20we%27re%20trying%20to%20answer%20is%20';
 ---
 <Layout title="Robert Lora" description="I lead SEO at uSERP. Explore search growth, digital PR campaigns and AI search audits." currentSlug="about-me" isHomepage={true}>
   <section class="pane welcome" aria-labelledby="promise">
-    <header class="pane-head"><span class="pane-label">about</span><button hidden data-js-only type="button" class="shortcut" data-cmd="help" aria-label="Show terminal commands">&gt;<span class="terminal-mark" aria-hidden="true">_</span> help</button></header>
+    <header class="pane-head"><span class="pane-label">about</span><button hidden data-js-only type="button" class="shortcut" data-palette aria-label="Find a page or action" aria-keyshortcuts="Meta+k Control+k">Find <kbd>⌘K</kbd></button><button hidden data-js-only type="button" class="shortcut" data-cmd="help" aria-label="Show terminal commands">&gt;<span class="terminal-mark" aria-hidden="true">_</span> help</button></header>
     <div class="opening">
       <div class="pitch">
         <p class="byline"><b>Robert Lora</b> <span>/</span> Director of SEO at <a href="https://userp.io/">uSERP</a></p>
@@ -48,18 +48,18 @@ const email = 'mailto:rjlora@gmail.com?subject=SEO%20question&body=Hi%20Robert%2
                   <small>Ahrefs monthly estimates, all countries. I compared my first and last full calendar years at Wired Rhino.</small>
                 </fieldset>
               </>}
-              {slug==='press' && <>
-                <p>I led a team that pitched original research to reporters. Our stories earned links from The New York Times, TIME, CBS News, Today.com and 96 local TV news sites.</p>
-                <p>One study on the safest cities for trick-or-treating earned 183 links. Our team’s total covers campaigns from November 2018 through July 2023 and includes syndicated stories.</p>
+              {slug==='saas' && <>
+                <p>I ran SEO for a workforce analytics company. From July to December 2024, estimated monthly visits from searches without the brand name grew from 14,388 to 28,774.</p>
               </>}
-               {slug==='education' && <>
-                <p>For an online education company, clicks rose from 381 to 827 over the same 91 days a year apart. I worked with the in-house team from June 2026.</p>
-                <p>One spelling of the company’s name slipped past the usual filter and accounted for 629 clicks. I excluded that spelling and other common variants from both periods.</p>
+              {slug==='indexing' && <>
+                <p>The guides looked fine in the browser. But once JavaScript ran, 13 of 15 regional posts pointed Google to pages that didn’t exist.</p>
+                <p>I traced the problem to the page template. The client fixed it and shortened the URLs. In the 66 days that followed, Canadian blog impressions rose from 386 to 8,844. Clicks rose from 5 to 58.</p>
               </>}
               <a href={href}>Read the case <span aria-hidden="true">→</span></a>
             </div>
           </details>
         ))}
+        <p class="press-credit"><a href="/case-studies/#press">6,323 links across 328 digital PR campaigns</a>, including coverage in The New York Times and TIME.</p>
       </section>
     </div>
   </section>
