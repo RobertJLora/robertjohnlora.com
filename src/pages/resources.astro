@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 interface Res { name: string; href: string; desc: string; descLink?: { before: string; text: string; href: string; after: string } }
 const groups: { title: string; items: Res[] }[] = [
   {
-    title: 'seo blogs & publications',
+    title: 'SEO writing',
     items: [
       { name: 'ahrefs blog', href: 'https://ahrefs.com/blog', desc: 'data-driven SEO research from the tool I pull most of my keyword and backlink data from' },
       { name: 'search engine land', href: 'https://searchengineland.com', desc: 'where I first hear about most algorithm updates' },
@@ -13,7 +13,7 @@ const groups: { title: string; items: Res[] }[] = [
     ],
   },
   {
-    title: 'seo people',
+    title: 'SEO people',
     items: [
       { name: 'lily ray', href: 'https://x.com/lilyraynyc', desc: 'the person I check first after every google update' },
       { name: 'chris long', href: 'https://x.com/gofishchris', desc: 'Go Fish Digital. sharp on technical SEO and link building at scale' },
@@ -23,7 +23,7 @@ const groups: { title: string; items: Res[] }[] = [
     ],
   },
   {
-    title: 'ai people & channels',
+    title: 'AI people and channels',
     items: [
       { name: 'andrej karpathy', href: 'https://x.com/karpathy', desc: 'makes neural networks make sense even if you don\'t write code. his "let\'s build GPT from scratch" video is the best intro to how LLMs work' },
       { name: 'ethan mollick', href: 'https://x.com/emollick', desc: 'the rare academic who builds with the tools he studies. his AI usage frameworks actually hold up at work' },
@@ -36,7 +36,7 @@ const groups: { title: string; items: Res[] }[] = [
     ],
   },
   {
-    title: 'podcasts',
+    title: 'Podcasts',
     items: [
       { name: 'ahrefs podcast', href: 'https://ahrefs.com/podcast', desc: 'interviews with people doing interesting work in SEO and digital marketing (Tim Soulo)' },
       { name: 'search off the record', href: 'https://developers.google.com/search/podcasts/search-off-the-record', desc: "google's search relations team on how search actually works behind the scenes" },
@@ -47,7 +47,7 @@ const groups: { title: string; items: Res[] }[] = [
     ],
   },
   {
-    title: 'newsletters',
+    title: 'Newsletters',
     items: [
       { name: 'simon willison', href: 'https://simonwillison.net', desc: 'one of the best at experimenting with LLMs in public. reads everything, tries everything, shares what he finds' },
       { name: 'eugene yan', href: 'https://www.eugeneyan.com', desc: 'RAG, evals, prompting strategies' },
@@ -55,7 +55,7 @@ const groups: { title: string; items: Res[] }[] = [
     ],
   },
   {
-    title: 'tools I use daily',
+    title: 'Tools I use daily',
     items: [
       { name: 'ahrefs', href: 'https://ahrefs.com', desc: 'backlinks, keywords, competitive research' },
       { name: 'semrush', href: 'https://www.semrush.com', desc: 'AI topic research and content gap analysis' },
@@ -75,17 +75,27 @@ const groups: { title: string; items: Res[] }[] = [
   description="Curated SEO and AI resources: blogs, newsletters, podcasts, and tools. The information diet that keeps Robert Lora current on search and AI."
   currentSlug="resources"
 >
-  <p class="echo" aria-hidden="true"><span class="cwd">~/notes</span><span class="chev"></span><span class="cmd">ls resources</span></p>
   <nav class="switch" aria-label="notes">
-    <a href="/resources/" aria-current="page">resources</a>
-    <a href="/quotes/">quotes</a>
+    <a href="/resources/" aria-current="page">Resources</a>
+    <a href="/quotes/">Quotes</a>
   </nav>
-  <h1 class="page-title">resources</h1>
-  <p class="lede">my information diet for staying current on AI and SEO.</p>
+  <h1 class="page-title">Notes</h1>
+  <p class="lede">Things I've written and the people and tools I return to.</p>
+
+  <section class="res-group" aria-labelledby="own-writing">
+    <h2 class="sec-title" id="own-writing">My writing</h2>
+    <ul class="res-list">
+      <li><a class="res-name" href="https://sitebulb.com/resources/guides/enterprise-seo-challenges-the-complexity-tax-how-to-break-free/">The complexity tax of enterprise SEO ↗</a><span class="res-desc">My guide to getting SEO fixes shipped at a large organization, written for Sitebulb.</span></li>
+    </ul>
+  </section>
+
+  <label class="res-search-label" for="resource-search" data-js-only hidden>Search the reading list</label>
+  <input class="res-search" id="resource-search" type="search" placeholder="Search people, tools, podcasts…" autocomplete="off" data-js-only hidden />
+  <p class="res-empty" id="resource-empty" role="status" hidden>No matches. Try a different word.</p>
 
   {groups.map((g) => (
-    <section class="res-group">
-      <h2>{g.title}</h2>
+    <section class="res-group" data-resource-group>
+      <h2 class="sec-title">{g.title}</h2>
       <ul class="res-list">
         {g.items.map((r) => (
           <li>
@@ -96,4 +106,38 @@ const groups: { title: string; items: Res[] }[] = [
       </ul>
     </section>
   ))}
+
+  <script>
+    const search = document.querySelector<HTMLInputElement>('#resource-search');
+    const sections = [...document.querySelectorAll<HTMLElement>('[data-resource-group]')];
+    const empty = document.querySelector<HTMLElement>('#resource-empty');
+    search?.addEventListener('input', () => {
+      const term = search.value.trim().toLocaleLowerCase();
+      let found = 0;
+      sections.forEach((section) => {
+        let visible = 0;
+        section.querySelectorAll<HTMLElement>('.res-list li').forEach((item) => {
+          const matches = item.textContent?.toLocaleLowerCase().includes(term) ?? false;
+          item.classList.toggle('is-filtered', !matches);
+          if (matches) visible++;
+        });
+        section.classList.toggle('is-filtered', visible === 0);
+        found += visible;
+      });
+      if (empty) empty.hidden = found !== 0;
+    });
+  </script>
+  <style>
+    .res-search-label { display: block; margin-top: 2rem; margin-bottom: .35rem; font-size: .875rem; font-weight: 600; }
+    .res-search { display: block; width: min(100%, 34rem); border: 1px solid var(--rim); border-radius: .35rem; padding: .7rem .85rem; background: var(--surface); color: var(--fg); font: inherit; }
+    .res-search:focus-visible { outline: 2px solid var(--t-foam); outline-offset: 2px; }
+    .res-group { margin-top: 1.8rem; }
+    .res-group h2 { color: var(--peach); font-size:1.07rem; margin-bottom: .35rem; }
+    .res-list li { border-bottom: 1px solid var(--rim); }
+    .res-list li:first-child { border-top: 1px solid var(--rim); }
+    .res-list .res-name { text-transform: none; }
+    .is-filtered { display: none !important; }
+    .res-empty { margin: 1rem 0; color: var(--subtle); }
+    [hidden] { display: none !important; }
+  </style>
 </Layout>

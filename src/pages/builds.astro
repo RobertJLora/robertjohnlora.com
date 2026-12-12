@@ -6,48 +6,48 @@ interface Build { name: string; desc: string; href?: string; credit?: Credit }
 const groups: { dir: string; note: string; items: Build[] }[] = [
   {
     dir: 'featured',
-    note: 'the ones getting their own tab.',
+    note: 'Three tools you can try or inspect.',
     items: [
-      { name: 'umbra', href: '/umbra/', desc: "a chrome extension that lets any llm drive my signed-in browser, not just claude in chrome. each agent session only sees the tabs it opened, and nothing leaves the machine. it's on the chrome web store." },
-      { name: 'mdw', href: '/mdw/', desc: 'a live markdown viewer for the terminal. it re-renders when the file changes and holds your scroll position, shows images inline, and opens in a ghostty split next to claude code. rose pine.', credit: { label: 'glow', href: 'https://github.com/charmbracelet/glow' } },
-      { name: 'mdview', href: '/mdview/', desc: "mdw's windowed sibling: a native mac markdown viewer that repaints the moment the file changes on disk. it's how i read things in the terminal." },
+      { name: 'Umbra', href: '/umbra/', desc: 'A Chrome extension that gives local AI agents browser tools while keeping each session in its own tabs. Available on the Chrome Web Store.' },
+      { name: 'mdw', href: '/mdw/', desc: 'A live Markdown viewer for the terminal. It keeps your place as a file changes and shows images inline.', credit: { label: 'Glow', href: 'https://github.com/charmbracelet/glow' } },
+      { name: 'MD View', href: '/mdview/', desc: 'A native Mac Markdown viewer with live updates, tabs, search, and an outline.' },
     ],
   },
   {
     dir: 'agents',
-    note: 'how i get claude to do more, and to check its own work.',
+    note: 'Research tools and review workflows.',
     items: [
-      { name: 'ai citation research', desc: 'finds the pages chatgpt and gemini cite when buyers ask for an SEO agency. its first batch sampled 590 pages and found 367 worth pitching for a listing.' },
-      { name: 'council review', desc: 'before something important ships, one model writes a rubric for it, then claude opus, claude fable and gpt grade it in parallel. a problem only blocks the release if both model families flag it.' },
-      { name: 'parathink', desc: "splits a research question across 2-15 agents, gives each its own territory so they don't repeat each other, and waits until the question is covered before writing it up." },
-      { name: 'storm research', desc: 'my version of the storm method: it finds the angles on a topic, researches each one with its own agent, checks every citation against its source, and writes one brief.', credit: { label: "stanford's storm", href: 'https://github.com/stanford-oval/storm' } },
-      { name: 'mcp servers', desc: 'small servers that let claude work with my email, calendar, drive, docs, search console, analytics and bank balances, so i stop copying things between tabs.' },
-      { name: 'claudemaxx', desc: 'a mac menu bar app that shows how much claude usage i have left this week and when it resets.' },
+      { name: 'AI citation research', desc: 'Finds pages ChatGPT and Gemini cite for questions about SEO agencies. An initial batch sampled 590 pages and identified 367 worth considering for outreach.' },
+      { name: 'Council review', desc: 'Gives important work an independent rubric and parallel model reviews before it ships.' },
+      { name: 'Parathink', desc: 'Splits a research question among 2-15 agents, with a different part assigned to each.' },
+      { name: 'STORM research', desc: 'Researches several angles on a topic, checks citations against their sources, and writes one brief.', credit: { label: "Stanford's STORM", href: 'https://github.com/stanford-oval/storm' } },
+      { name: 'MCP servers', desc: 'Connect work tools to AI agents so routine research does not require copying between tabs.' },
+      { name: 'ClaudeMaxx', desc: 'A Mac menu bar app for checking Claude usage and reset times.' },
     ],
   },
   {
     dir: 'life-admin',
-    note: 'errands, delegated.',
+    note: 'Small tools for personal projects.',
     items: [
-      { name: 'trailscout', desc: 'a go cli that finds uncommon hikes you can drive to. it pulls peaks, waterfalls and springs from openstreetmap, ranks them by a solitude score, checks the forecast, and hands off to wikiloc for the track.', credit: { label: "matt van horn's printing press", href: 'https://github.com/mvanhorn/cli-printing-press' } },
-      { name: 'kindle digest', desc: "collects the week's SEO newsletters from my inbox, writes a summary, builds one EPUB with a cover and a table of contents, and sends it to my kindle." },
+      { name: 'TrailScout', desc: 'Finds less crowded hikes using OpenStreetMap places, a solitude score, weather, and Wikiloc tracks.', credit: { label: "Matt Van Horn's Printing Press", href: 'https://github.com/mvanhorn/cli-printing-press' } },
+      { name: 'Kindle digest', desc: 'Turns a week of SEO newsletters into a summary and one EPUB for Kindle.' },
     ],
   },
   {
     dir: 'the-fun-ones',
-    note: 'solves nothing. delightful anyway.',
+    note: 'Games and experiments.',
     items: [
-      { name: 'crawl', href: '/play/crawl/', desc: "an ascii roguelike where you're googlebot on a crawl budget. five procedurally generated sites a day, same seed for everyone, dodging redirect loops, 404s and robots.txt walls." },
-      { name: 'serpdle', href: '/play/serpdle/', desc: 'a daily wordle where every answer is a five-letter seo, search or web term. 129 answers, each with a one-line definition.' },
-      { name: 'serpent', href: '/play/serpent/', desc: 'a snake game that got out of hand: synthesized sound, unlockable skins, and an achievement for playing past midnight.' },
-      { name: 'motion reel', desc: 'a 15-second motion graphics reel built entirely in code: a raymarched liquid metal shader, a particle burst, and a soundtrack synthesized in python. every frame is a pure function of time.' },
+      { name: 'Crawl', href: '/play/crawl/', desc: 'An ASCII game where you are Googlebot with a limited crawl budget. Dodge redirect loops, 404s, and robots.txt walls.' },
+      { name: 'SERPdle', href: '/play/serpdle/', desc: 'A daily five-letter word game about SEO, search, and the web.' },
+      { name: 'SERPent', href: '/play/serpent/', desc: 'A snake game with synthesized sound, unlockable skins, and a late-night achievement.' },
+      { name: 'Motion reel', desc: 'Fifteen seconds of motion graphics built in code, including a liquid-metal shader, particles, and synthesized sound.' },
     ],
   },
   {
     dir: 'this-website',
-    note: 'you are here.',
+    note: 'The site you are reading.',
     items: [
-      { name: 'robertjohnlora.com', desc: 'astro, tailwind, and a ghostty terminal in my rose pine colors. the interactive stuff lives in play.' },
+      { name: 'robertjohnlora.com', desc: 'Built with Astro and styled as a terminal window. The games are in the playground.' },
     ],
   },
 ];
@@ -55,13 +55,13 @@ const groups: { dir: string; note: string; items: Build[] }[] = [
 interface Use { name: string; href: string; note: string }
 const uses: { head: string; items: Use[] }[] = [
   {
-    head: 'every day',
+    head: 'Software',
     items: [
-      { name: 'ghostty', href: 'https://ghostty.org', note: 'the terminal everything here runs in.' },
-      { name: 'claude code', href: 'https://claude.com/product/claude-code', note: 'where most of this got built.' },
-      { name: 'codex', href: 'https://github.com/openai/codex', note: "openai's coding agent. the gpt seat on the council." },
+      { name: 'Ghostty', href: 'https://ghostty.org', note: 'The terminal I used to build mdw.' },
+      { name: 'Claude Code', href: 'https://claude.com/product/claude-code', note: 'I built many of these projects with Claude Code.' },
+      { name: 'Codex', href: 'https://github.com/openai/codex', note: "OpenAI’s coding agent. I use it for development and review." },
       { name: 'cursor', href: 'https://cursor.com', note: 'editor, plus a headless lane for running other models.' },
-      { name: 'rose pine', href: 'https://rosepinetheme.com', note: 'the colors on everything, this site included.' },
+      { name: 'Rosé Pine', href: 'https://rosepinetheme.com', note: 'The starting palette for this site.' },
       { name: 'glow', href: 'https://github.com/charmbracelet/glow', note: "charm's markdown renderer. mdw is built around it." },
       { name: 'hammerspoon', href: 'https://www.hammerspoon.org', note: 'hotkeys and window glue on the mac.' },
       { name: 'macwhisper', href: 'https://goodsnooze.gumroad.com/l/macwhisper', note: 'dictation. a lot of these prompts were spoken.' },
@@ -69,7 +69,7 @@ const uses: { head: string; items: Use[] }[] = [
     ],
   },
   {
-    head: 'seo',
+    head: 'SEO',
     items: [
       { name: 'ahrefs', href: 'https://ahrefs.com', note: 'backlinks and rankings.' },
       { name: 'semrush', href: 'https://www.semrush.com', note: 'keyword data and a second opinion.' },
@@ -78,7 +78,7 @@ const uses: { head: string; items: Use[] }[] = [
     ],
   },
   {
-    head: "other people's skills i run",
+    head: 'Open-source projects',
     items: [
       { name: 'last30days', href: 'https://github.com/mvanhorn/last30days-skill', note: "matt van horn's skill for what people said about a topic this month." },
       { name: 'printing press', href: 'https://github.com/mvanhorn/cli-printing-press', note: 'matt van horn again. generates a cli from an api; trailscout started here.' },
@@ -91,33 +91,33 @@ const uses: { head: string; items: Use[] }[] = [
 ---
 
 <Layout
-  title="Claude Code Builds"
-  description="Things I've built with Claude Code, mostly to make my own days easier, plus the tools I build on."
+  title="Builds"
+  description="Tools, research workflows, and games I've built. Explore Umbra, mdw, MD View, and the SEO research behind my work."
   currentSlug="builds"
 >
-  <p class="echo" aria-hidden="true"><span class="cwd">~/builds</span><span class="chev"></span><span class="cmd">ls</span></p>
-  <h1 class="page-title">builds</h1>
-  <p class="lede">things i've built with claude code, mostly to take chores off my own plate, plus a few games. what i build on is at the bottom.</p>
+  <div class="builds">
+  <h1 class="page-title">Builds</h1>
+  <p class="lede">I build tools to make research and everyday work easier. Some solve SEO problems. Others are just fun to use.</p>
+  <p class="actions"><a class="btn btn-primary" href="/case-studies/#ai">See the AI citation work</a><a class="btn" href="/play/">Try a game</a></p>
 
   <nav class="b-index" aria-label="build groups">
     <ul>
       {groups.map((g) => (
         <li><a href={`#${g.dir}`}>{g.dir}/</a><span class="b-n">{g.items.length}</span></li>
       ))}
-      <li><a href="#uses">uses.txt</a></li>
+      <li><a href="#uses">Tools I build on</a></li>
     </ul>
   </nav>
 
   {groups.map((g) => (
     <section class="b-group" id={g.dir} aria-labelledby={`dir-${g.dir}`}>
-      <p class="echo" aria-hidden="true"><span class="cwd">~/builds</span><span class="chev"></span><span class="cmd">ls {g.dir}/</span></p>
-      <h2 class="b-dir" id={`dir-${g.dir}`}>{g.dir}/<span class="b-total">total {g.items.length}</span></h2>
+      <h2 class="b-dir" id={`dir-${g.dir}`}>{g.dir.replaceAll('-', ' ')}<span class="b-total">{g.items.length}</span></h2>
       <p class="b-note">{g.note}</p>
       <ul class="ls-list">
         {g.items.map((b) => (
           <li>
             {b.href ? <a class="ls-name" href={b.href}>{b.name}</a> : <span class="ls-name">{b.name}</span>}
-            <span class="ls-desc">{b.desc}{b.credit && <span class="b-credit"> on top of <a href={b.credit.href} target="_blank" rel="noopener noreferrer">{b.credit.label}</a>.</span>}</span>
+            <span class="ls-desc">{b.desc}{b.credit && <span class="b-credit"> Built with <a href={b.credit.href} target="_blank" rel="noopener noreferrer">{b.credit.label}</a>.</span>}</span>
           </li>
         ))}
       </ul>
@@ -125,9 +125,8 @@ const uses: { head: string; items: Use[] }[] = [
   ))}
 
   <section class="b-group" id="uses" aria-labelledby="dir-uses">
-    <p class="echo" aria-hidden="true"><span class="cwd">~/builds</span><span class="chev"></span><span class="cmd">cat uses.txt</span></p>
-    <h2 class="b-dir" id="dir-uses">uses.txt</h2>
-    <p class="b-note">other people's work i lean on. go thank them.</p>
+    <h2 class="b-dir" id="dir-uses">Tools I build on</h2>
+    <p class="b-note">Some of the software and open-source projects behind these builds.</p>
     {uses.map((u) => (
       <div class="b-uses">
         <p class="b-comment"># {u.head}</p>
@@ -139,10 +138,11 @@ const uses: { head: string; items: Use[] }[] = [
       </div>
     ))}
   </section>
+  </div>
 </Layout>
 
 <style>
-  .b-index { margin: 0 0 1rem; }
+  .b-index { margin: 1.5rem 0 1rem; }
   .b-index ul {
     list-style: none; margin: 0; padding: 0;
     display: flex; flex-wrap: wrap; gap: 0.35rem 3ch;
@@ -154,17 +154,18 @@ const uses: { head: string; items: Use[] }[] = [
   .b-n { color: var(--subtle); }
 
   .b-group {
-    margin-block-start: 3.5rem; padding-block-start: 1.25rem;
+    margin-block-start: 2rem; padding-block-start: 1.25rem;
     border-block-start: 1px solid var(--hl);
     scroll-margin-block-start: 1.5rem;
   }
   .b-group .echo { margin-block-start: 0; }
-  .b-dir {
+  .b-dir { text-transform:capitalize;
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 2ch;
     color: var(--t-iris); font-size: 1.25rem; font-weight: 650; letter-spacing: -0.01em;
     margin: 0 0 0.25rem;
   }
-  .b-total { color: var(--subtle); font-size: var(--fs-small); font-weight: 400; letter-spacing: 0; }
+  .b-group .b-dir { color:var(--peach) }
+  .b-total { margin-left:.9em; color: var(--subtle); font-size: var(--fs-small); font-weight: 400; letter-spacing: 0; }
   .b-note { color: var(--subtle); font-size: var(--fs-small); margin: 0 0 0.75rem; }
   .b-group .ls-list li:last-child { border-block-end: 0; }
   .b-credit { color: var(--subtle); }

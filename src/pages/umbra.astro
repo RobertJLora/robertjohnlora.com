@@ -17,34 +17,33 @@ const shots = [
   currentSlug="umbra"
 >
   <div class="readme">
-    <p class="echo" aria-hidden="true"><span class="cwd">~/umbra</span><span class="chev"></span><span class="cmd">cat README.md</span></p>
-    <h1 class="page-title">umbra</h1>
-    <p class="lede">a chrome extension that lets any llm drive my signed-in browser, not just claude in chrome. pairs on a local key, runs in the background, nothing leaves the machine.</p>
+    <h1 class="page-title">Umbra</h1>
+    <p class="lede">Give a local AI agent browser tools in Chrome. Umbra keeps each agent session in the tabs it opened and lets the browser stay in the background.</p>
     <p class="actions">
-      <a class="btn btn-primary" href={STORE} target="_blank" rel="noopener noreferrer">get it on the chrome web store</a>
-      <a class="btn" href="https://github.com/RobertJLora/umbra" target="_blank" rel="noopener noreferrer">source on github</a>
+      <a class="btn btn-primary" href={STORE} target="_blank" rel="noopener noreferrer">Chrome Web Store ↗</a>
+      <a class="btn" href="https://github.com/RobertJLora/umbra" target="_blank" rel="noopener noreferrer">View the source ↗</a>
     </p>
 
-    <h2 class="sec-title">how it works</h2>
-    <p>it's two pieces: a chrome extension that owns every browser action, and a small companion server on your machine that hands a browser tool surface to your mcp client.</p>
-    <p>they talk over a websocket on <code>127.0.0.1</code>, signed with an hmac of a key you generate yourself.</p>
+    <h2 class="sec-title">How it works</h2>
+    <p>The extension handles browser actions. A companion server on your Mac makes those tools available to an MCP client.</p>
+    <p>They connect over <code>127.0.0.1</code> using a key you generate when pairing.</p>
 
-    <h2 class="sec-title">screenshots</h2>
+    <h2 class="sec-title">See it in action</h2>
     <div class="shots">
       {shots.map((s, i) => (
         <figure class:list={['shot', { 'shot-lead': s.lead }]}>
-          <img src={s.src} alt={s.alt} width="1280" height="800" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
-          <figcaption>{s.caption}</figcaption>
+          <a href={s.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size screenshot: ${s.caption}`}><img src={s.src} alt={s.alt} width="1280" height="800" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></a>
+          <figcaption>{s.caption} · <a href={s.src} target="_blank" rel="noopener noreferrer">Open full size ↗</a></figcaption>
         </figure>
       ))}
     </div>
 
-    <h2 class="sec-title">get it</h2>
-    <p>install the extension from the <a href={STORE} target="_blank" rel="noopener noreferrer">chrome web store</a>, then set up the companion server:</p>
+    <h2 class="sec-title">Get it</h2>
+    <p>Install the extension from the <a href={STORE} target="_blank" rel="noopener noreferrer">Chrome Web Store</a>, then set up the companion server.</p>
     <pre class="code"><code><span class="ln">git clone https://github.com/RobertJLora/umbra</span>
 <span class="ln">cd umbra/mcp-server</span>
 <span class="ln">npm install</span>
 <span class="ln">node cli.js pair</span></code></pre>
-    <p><code>pair</code> prints a key for the extension's options page and a config block for your mcp client. the full walkthrough is <a href="https://github.com/RobertJLora/umbra" target="_blank" rel="noopener noreferrer">on github</a>. the <a href="https://umbra-privacy.pages.dev">privacy details are here</a> (short version: it collects nothing).</p>
+    <p><code>pair</code> prints a key for the extension's options page and configuration for your MCP client. The <a href="https://github.com/RobertJLora/umbra" target="_blank" rel="noopener noreferrer">repository has the full walkthrough</a>. You can also read the <a href="https://umbra-privacy.pages.dev">privacy details</a>.</p>
   </div>
 </Layout>

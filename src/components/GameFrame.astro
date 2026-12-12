@@ -5,10 +5,15 @@ interface Props { cmd: string; title: string; lede: string }
 const { cmd, title, lede } = Astro.props;
 ---
 <div class="game">
-  <p class="echo" aria-hidden="true"><span class="cwd">~/play</span><span class="chev"></span><span class="cmd">./{cmd}</span></p>
+  <a class="return" href="/play/">← All games</a>
   <h1 class="page-title">{title}</h1>
   <p class="lede">{lede}</p>
   <div class="game-hud" aria-live="polite"><slot name="hud" /></div>
   <div class="game-board"><slot /></div>
   <p class="game-keys"><slot name="keys" /></p>
 </div>
+
+<style>
+  .return{display:inline-flex;align-items:center;color:var(--t-foam);font-size:.875rem;min-height:40px;text-decoration:none;margin-bottom:.4rem}
+  .return:hover{color:var(--peach)}
+</style>

@@ -8,20 +8,19 @@ import groups from '../data/quotes.json';
   description="Stoic wisdom, action-oriented mantras, and growth mindset quotes. The words Robert Lora returns to for motivation and perspective."
   currentSlug="quotes"
 >
-  <p class="echo" aria-hidden="true"><span class="cwd">~/notes</span><span class="chev"></span><span class="cmd">cat quotes.txt</span></p>
   <nav class="switch" aria-label="notes">
-    <a href="/resources/">resources</a>
-    <a href="/quotes/" aria-current="page">quotes</a>
+    <a href="/resources/">Resources</a>
+    <a href="/quotes/" aria-current="page">Quotes</a>
   </nav>
   <div class="quotes-head">
-    <h1 class="page-title">quotes</h1>
-    <button class="btn" id="shuffle-quote" type="button" data-js-only hidden>random quote</button>
+    <h1 class="page-title">Quotes</h1>
+    <button class="btn" id="shuffle-quote" type="button" data-js-only hidden>Find a random quote</button>
   </div>
-  <p class="lede">words I come back to.</p>
+  <p class="lede">Words I come back to.</p>
 
   {groups.map((g) => (
     <section class="quote-group">
-      <h2>{g.group}</h2>
+      <h2 class="sec-title">{g.group}</h2>
       {g.quotes.map((q) => (
         <figure class="quote">
           <blockquote>"{q.text}"</blockquote>
@@ -35,7 +34,8 @@ import groups from '../data/quotes.json';
     const quotes = [...document.querySelectorAll<HTMLElement>('.quote')];
     let last = -1;
     document.getElementById('shuffle-quote')?.addEventListener('click', () => {
-      let i = last;
+      if (!quotes.length) return;
+      let i = Math.floor(Math.random() * quotes.length);
       while (quotes.length > 1 && i === last) i = Math.floor(Math.random() * quotes.length);
       last = i;
       quotes.forEach((q) => q.classList.remove('is-picked'));
@@ -45,4 +45,12 @@ import groups from '../data/quotes.json';
       q.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
     });
   </script>
+  <style>
+    .quote-group { margin-top: 2rem; }
+    .quote-group h2 { color: var(--peach); font-size:1.07rem; text-transform: capitalize; margin-bottom: .35rem; }
+    .quote { border-radius: 0; border-top: 1px solid var(--rim); padding: 1rem 0; margin: 0; }
+    .quote:last-child { border-bottom: 1px solid var(--rim); }
+    .quote blockquote { max-width: 62ch; }
+    .quote.is-picked { border-radius: .25rem; padding-inline: .75rem; margin-inline: -.75rem; }
+  </style>
 </Layout>

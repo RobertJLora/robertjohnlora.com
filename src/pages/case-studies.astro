@@ -1,178 +1,117 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { CASES } from '../data/cases';
+const feature = CASES.find(c=>c.slug==='portfolio')!;
+import TrafficChart from '../components/TrafficChart.astro';
+import BrandFilter from '../components/BrandFilter.astro';
+const groups = [
+  { title: 'Recent work', items: [
+    ['education', 'Nov 2026'], ['ai','Nov 2026'], ['recovery','Nov 2026'], ['au-store','Oct 2026'],
+  ]},
+  { title: 'Earlier work', items: [
+    ['press','2018–23'], ['saas','2024'], ['barcode','2024–25'], ['namechk','2018–24'], ['chamber','2018–24'], ['bigcommerce','2018'],
+  ]},
+];
 ---
-
-<Layout
-  title="SEO Case Studies"
-  description="SEO results with the numbers behind them: a SaaS client's estimated non-branded traffic doubled in six months, linked glossary pages up 61% at a cybersecurity SaaS, two tour operator articles up 7x, NameChk.com +129%, and ChamberofCommerce.org from 16 to a 74,530 peak."
-  currentSlug="case-studies"
->
-  <div class="work" data-view="list">
-    <div class="work-head">
-      <p class="echo" aria-hidden="true"><span class="cwd">~/work</span><span class="chev"></span><span class="cmd">ls cases</span></p>
-      <h1 class="page-title">case studies</h1>
-      <p class="lede">results and diagnoses from sites I've worked on, measured over the time I worked on them. each case says where its numbers come from: the client's search console, or third-party estimates.</p>
+<Layout title="SEO case studies" currentSlug="case-studies"
+  description="Explore Robert Lora’s SEO work, from growing two sites to 1.63 million estimated annual organic visits to tracing where AI answers send buyers.">
+  <h1 class="page-title">Selected work</h1>
+  <section id="portfolio" aria-labelledby="hero-stat">
+    <div class="summary">
+      <h2 id="hero-stat">359K → 1.63M</h2>
+      <p class="subject">Annual organic traffic grew 4.5× across two sites.</p>
+      <p>I led off-page SEO and digital PR for NameChk and ChamberofCommerce.org at Wired Rhino. From 2019 to 2023, they gained an estimated 1.27 million organic visits a year.</p>
+      <a class="btn btn-primary" href="/quick-links/">Talk about your site ↗</a>
     </div>
-
-    <div class="split" data-view="list">
-      <nav class="split-list" aria-label="case studies">
-        <ul>
-          {CASES.map((c) => (
-            <li>
-              <a href={`#${c.slug}`} data-case={c.slug}>
-                <span class="cl-name">{c.name}</span>
-                <span class="cl-hint">{c.hint}</span>
-                <span class="row-chev" aria-hidden="true"></span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <div class="split-detail">
-        <button class="back" type="button" data-js-only hidden><span class="back-chev" aria-hidden="true"></span>all cases</button>
-        {CASES.map((c) => (
-          <article id={c.slug} class="case" aria-labelledby={`t-${c.slug}`}>
-            <h2 id={`t-${c.slug}`} class="case-title" tabindex="-1">{c.name}</h2>
-            <dl class="kv case-meta">
-              <div><dt>industry</dt><dd>{c.industry}</dd></div>
-              <div><dt>term</dt><dd>{c.term}</dd></div>
-              <div><dt>data</dt><dd>{c.data}</dd></div>
-            </dl>
-            <ul class="stats">
-              {c.stats.map((s) => (
-                <li><span class="num">{s.num}</span><span class="lbl">{s.lbl}</span></li>
-              ))}
-            </ul>
-            {c.compare && (
-              <figure class="compare">
-                <figcaption>{c.compare.caption}</figcaption>
-                {c.compare.rows.map((r) => (
-                  <div class="meter-row">
-                    <span class="meter-k">{r.k}</span>
-                    <span class="meter" style={`--v: ${r.pct}`}></span>
-                    <span class="meter-v">{r.v}</span>
-                  </div>
-                ))}
-              </figure>
-            )}
-            <p class="story">{c.story}</p>
-            {c.site && (
-              <p class="site"><a href={c.site.href} target="_blank" rel="noopener noreferrer">{c.site.label}</a></p>
-            )}
-          </article>
-        ))}
-      </div>
-    </div>
-
-    <p class="outro">want the strategy behind any of these? reach out. I like talking about this stuff. <a href="mailto:rjlora@gmail.com">email me</a></p>
-  </div>
-
+    <TrafficChart />
+  </section>
+  <details class="method">
+    <summary>How I measured traffic</summary>
+    <p>{feature.story}</p><p>{feature.data}.</p>
+  </details>
+  {groups.map(g=><section class="collection">
+    <h2 class="sec-title">{g.title}</h2>
+    {g.items.map(([slug,date])=>{
+      const c=CASES.find(x=>x.slug===slug)!;
+      return <details id={slug} class="case">
+        <summary><span class="topic">{c.name}</span><span class="hint">{c.hint.slice(0,1).toUpperCase()+c.hint.slice(1)}</span><span class="date">{date}</span><span class="expand" aria-hidden="true">+</span></summary>
+        <div class="report">
+          {slug==='education' ? <BrandFilter /> : <div class="numbers">
+            {c.stats.map(stat=><p><strong>{stat.num}</strong>{stat.lbl}</p>)}
+          </div>}
+          <p>{c.story}</p>
+          {slug!=='education' && c.compare && <figure>
+            <figcaption>{c.compare.caption}</figcaption>
+            {c.compare.rows.map(r=><div class="bar-row"><span>{r.k}</span><i style={'--pct:'+r.pct+'%'}></i><span>{r.v}</span></div>)}
+          </figure>}
+          <p class="source">{c.term} · {c.data}</p>
+          {['education','ai','recovery'].includes(slug) && <a class="ask" href={'mailto:rjlora@gmail.com?subject='+encodeURIComponent('Question about '+c.name)+'&body='+encodeURIComponent('Hi Robert,\n\nI was reading your '+c.name.toLowerCase()+' case. Our website is ')}>Ask me about this case ↗</a>}
+          {c.site && <a href={c.site.href} target="_blank" rel="noopener noreferrer">{c.site.label} ↗</a>}
+        </div>
+      </details>
+    })}
+  </section>)}
+  <p class="actions"><a class="btn btn-primary" href="/quick-links/">Ask about a case ↗</a></p>
   <script>
-    // Desktop: list left, one case right; arrows or clicks change the case.
-    // Phone: the list first; opening a case shows only that case, with "all cases" first.
-    const work = document.querySelector<HTMLElement>('.work')!;
-    const split = document.querySelector<HTMLElement>('.split')!;
-    const links = [...document.querySelectorAll<HTMLAnchorElement>('.split-list a')];
-    const cases = [...document.querySelectorAll<HTMLElement>('.case')];
-    const back = document.querySelector<HTMLButtonElement>('.back')!;
-    const slugs = links.map((a) => a.dataset.case!);
-    const phone = matchMedia('(max-width: 767px)');
-
-    const setView = (v: 'list' | 'detail') => {
-      split.dataset.view = v;
-      work.dataset.view = v;
-    };
-
-    function select(slug: string) {
-      cases.forEach((c) => c.classList.toggle('is-open', c.id === slug));
-      links.forEach((a) => {
-        if (a.dataset.case === slug) a.setAttribute('aria-current', 'true');
-        else a.removeAttribute('aria-current');
-      });
-    }
-
-    // The one way a case opens, whatever the entry path: select it, show it, move focus into it.
-    function openCase(slug: string, opts: { push?: boolean; replace?: boolean; focus?: boolean } = {}) {
-      select(slug);
-      setView('detail');
-      const url = `${location.pathname}#${slug}`;
-      if (opts.push && location.hash !== `#${slug}`) history.pushState(null, '', url);
-      else if (opts.replace) history.replaceState(null, '', url);
-      if (opts.focus !== false) {
-        document.getElementById(`t-${slug}`)?.focus({ preventScroll: true });
-        if (phone.matches) window.scrollTo(0, 0);
-        else {
-          const top = split.getBoundingClientRect().top;
-          if (top < 0 || top > innerHeight * 0.6) split.scrollIntoView({ block: 'start' });
-        }
+    const cases = document.querySelectorAll<HTMLDetailsElement>('.case');
+    function openLinkedCase(){
+      const id=location.hash.slice(1);
+      const entry=document.getElementById(id);
+      if (entry instanceof HTMLDetailsElement && entry.matches('.case')) {
+        entry.open=true;
+        requestAnimationFrame(()=>entry.scrollIntoView({block:'start'}));
       }
     }
-
-    function showList(focusSlug?: string) {
-      setView('list');
-      if (focusSlug) links.find((a) => a.dataset.case === focusSlug)?.focus();
-    }
-
-    function route(focus: boolean) {
-      const slug = location.hash.slice(1);
-      if (slugs.includes(slug)) {
-        openCase(slug, { focus });
-      } else {
-        select(slugs[0]);
-        setView(phone.matches ? 'list' : 'detail');
-      }
-    }
-
-    links.forEach((a) => {
-      a.addEventListener('click', (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault();
-        openCase(a.dataset.case!, { push: true });
-      });
-    });
-
-    back.addEventListener('click', () => {
-      const current = location.hash.slice(1);
-      history.pushState(null, '', location.pathname);
-      showList(slugs.includes(current) ? current : undefined);
-    });
-
-    document.querySelector('.split-list')!.addEventListener('keydown', (e) => {
-      const ke = e as KeyboardEvent;
-      const i = links.indexOf(document.activeElement as HTMLAnchorElement);
-      if (i < 0) return;
-      let n: number | null = null;
-      if (ke.key === 'ArrowDown') n = Math.min(links.length - 1, i + 1);
-      else if (ke.key === 'ArrowUp') n = Math.max(0, i - 1);
-      else if (ke.key === 'Home') n = 0;
-      else if (ke.key === 'End') n = links.length - 1;
-      if (n == null) return;
-      ke.preventDefault();
-      links[n].focus();
-      // On a phone the arrows only move focus; the URL changes when a case opens.
-      if (!phone.matches) {
-        select(links[n].dataset.case!);
-        history.replaceState(null, '', `${location.pathname}#${links[n].dataset.case}`);
-      }
-    });
-
-    addEventListener('popstate', () => route(true));
-    addEventListener('hashchange', () => route(true));
-    phone.addEventListener('change', () => route(false));
-
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    const openedFromLink = slugs.includes(location.hash.slice(1));
-    split.classList.add('is-ready');
-    route(openedFromLink);
-    // The browser's own jump to #slug lands mid-page and blurs the heading just before load,
-    // so once loaded, start at the top with the case showing and focus inside it.
-    if (openedFromLink) {
-      addEventListener('load', () => requestAnimationFrame(() => {
-        window.scrollTo(0, 0);
-        document.getElementById(`t-${location.hash.slice(1)}`)?.focus({ preventScroll: true });
-      }));
-    }
+    openLinkedCase();
+    addEventListener('hashchange',openLinkedCase);
+    cases.forEach(entry=>entry.addEventListener('toggle',()=>{
+      if(entry.open) history.replaceState(null,'','#'+entry.id);
+      else if(location.hash==='#'+entry.id) history.replaceState(null,'',location.pathname+location.search);
+    }));
   </script>
 </Layout>
+<style>
+  #portfolio{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;margin-top:clamp(1.7rem,3vw,3rem)}
+  .summary h2,.subject,.numbers strong{font:680 clamp(2.2rem,4.7vw,4.6rem)/1.08 Geist,system-ui,sans-serif;letter-spacing:-.048em;color:var(--t-foam)}
+  .subject{font-size:clamp(1.4rem,2.28vw,2.25rem);color:var(--bright);margin:.35em 0 .58em;letter-spacing:-.035em;text-wrap:balance}
+  .summary p:not(.subject),.method p{font-size:.96rem;line-height:1.6;color:var(--muted);max-width:70ch}
+  .summary a{margin-top:1.4rem}
+  figcaption,.method summary,figure a,.source,.date{font-size:.85rem;color:var(--muted)}
+  .ask{display:inline-block;color:var(--peach);padding-block:.8rem;text-underline-offset:.25rem}
+  .ask:hover,.method summary:hover{color:var(--bright)}
+  @media(prefers-reduced-motion:no-preference){
+    .expand{transition:transform .18s ease-out}
+    .case[open] .report{animation:reveal .18s ease-out}
+    @keyframes reveal{from{opacity:0;transform:translateY(-4px)}}
+  }
+  .method{margin:.65rem 0 1.5rem}
+  .method summary{padding-block:.5rem;cursor:pointer;width:fit-content}
+  .method p{margin-bottom:.75rem}
+  .collection{border-top:1px solid var(--ctl);margin-top:1.7rem}
+  .sec-title{margin:1.3rem 0 .25rem}
+  .case{scroll-margin-top:72px;--col:27%}
+  .case + .case{border-top:1px solid var(--rim)}
+  .case summary{display:grid;grid-template-columns:var(--col) 1fr 9ch 1.6rem;align-items:center;gap:1rem;cursor:pointer;padding:1.2rem 0;list-style:none;color:var(--bright);letter-spacing:-.024em}
+  .case summary::-webkit-details-marker{display:none}
+  .topic{font-size:1.05em;color:var(--t-foam);font-weight:600}
+   .date{text-align:right;color:var(--t-iris)}
+  .expand{justify-self:end;font-size:1.5em;color:var(--peach);line-height:1}
+  .case[open] .expand{transform:rotate(45deg)}
+  .case summary:hover .hint,.case[open] .hint{color:var(--peach)}
+  .report{margin-left:calc(var(--col) + 1rem);max-width:66ch;line-height:1.68;padding:.4rem 0 2rem}
+  .numbers{display:flex;gap:2em;font-size:.88rem;line-height:1.45;color:var(--muted);margin:0 0 1.25rem}
+  .numbers p{flex:1}
+  .numbers strong{display:block;font-size:clamp(1.7rem,3vw,2.6rem);margin-bottom:.25em}
+  .numbers p+p strong{color:var(--t-iris)}
+  .report figure,.source{margin-top:1.1rem}
+  .bar-row{display:grid;grid-template-columns:10ch 1fr 6ch;gap:1rem;align-items:center;font-size:.85rem}
+  .bar-row span:last-child{text-align:right}
+  .bar-row i{background:var(--rim);height:.65rem}
+  .bar-row i::before{content:"";display:block;width:var(--pct);height:100%;background:var(--t-foam)}
+  @media(max-width:850px){
+    #portfolio{grid-template-columns:1fr;gap:1.6rem}
+    .case summary{grid-template-columns:1fr auto 1.2rem;gap:.42rem .7rem;padding-block:1rem}
+    .topic{grid-column:1}.hint{grid-area:2/1/3/3;color:var(--muted)}.date{grid-area:1/2;font-size:.76rem}
+    .expand{grid-area:1/3/3}.report{margin-left:0}.numbers{gap:1rem}
+  }
+</style>

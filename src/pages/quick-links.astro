@@ -1,23 +1,40 @@
 ---
 import Layout from '../layouts/Layout.astro';
+const topics = [
+  ['Search strategy', 'Which pages should we work on first?'],
+  ['AI visibility', 'Why does ChatGPT recommend our competitors?'],
+  ['Traffic loss', 'Why did our Google clicks drop?'],
+];
+const address = 'rjlora@gmail.com';
 ---
-
-<Layout
-  title="Contact"
-  description="Connect with Robert Lora: email, LinkedIn, and GitHub. Always happy to chat about SEO, AI, or interesting projects."
-  currentSlug="quick-links"
->
-  <p class="echo" aria-hidden="true"><span class="cwd">~/contact</span><span class="chev"></span><span class="cmd">mail robert</span></p>
-  <h1 class="page-title">contact</h1>
-  <p class="opener contact-q">working on something interesting?</p>
-  <p class="mail"><a class="mail-addr" href="mailto:rjlora@gmail.com">rjlora@gmail.com</a></p>
-  <p class="actions">
-    <a class="btn btn-primary" href="mailto:rjlora@gmail.com">email me</a>
-    <button class="btn" type="button" data-copy-email data-js-only hidden>copy address</button>
-  </p>
-  <dl class="kv kv-links">
-    <div><dt>linkedin</dt><dd><a href="https://linkedin.com/in/robert-john-lora" target="_blank" rel="noopener noreferrer">linkedin.com/in/robert-john-lora</a></dd></div>
-    <div><dt>github</dt><dd><a href="https://github.com/RobertJLora" target="_blank" rel="noopener noreferrer">github.com/RobertJLora</a></dd></div>
-    <div><dt>agency</dt><dd><a href="https://userp.io" target="_blank" rel="noopener noreferrer">userp.io</a></dd></div>
-  </dl>
+<Layout title="Contact" description="Talk to Robert Lora about organic growth, AI visibility or a drop in Google traffic." currentSlug="quick-links">
+  <h1 class="page-title">Let’s talk about your site.</h1>
+  <p class="lede">Send me a link and the question you’re trying to answer. If you have a competitor in mind, include their site too.</p>
+  <a class="address" href={'mailto:'+address}>{address}</a>
+  <div class="actions">
+    <a class="btn btn-primary" href={'mailto:'+address+'?subject=SEO%20question&body=Hi%20Robert%2C%0A%0AOur%20site%20is%20%0A%0AWe%20want%20to%20know%20'}>Email me ↗</a>
+    <button class="btn" type="button" data-copy-email data-js-only hidden>Copy address</button>
+  </div>
+  <section>
+    <h2 class="sec-title">Start with a question</h2>
+    {topics.map(([subject,q])=><a class="question" href={'mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent('Hi Robert,\n\n'+q+'\n\nOur website is ')}><span>{subject}</span><span>{q}</span><span aria-hidden="true">↗</span></a>)}
+    <p>Each question opens a draft in your email app.</p>
+  </section>
+  <nav aria-label="Elsewhere">
+    <a href="https://linkedin.com/in/robert-john-lora">LinkedIn ↗</a>
+    <a href="https://github.com/RobertJLora">GitHub ↗</a>
+    <a href="https://userp.io">uSERP ↗</a>
+  </nav>
 </Layout>
+<style>
+  .address{font-size:clamp(1.25rem,2.4vw,2rem);font-weight:550;letter-spacing:-.04em;text-decoration:none}
+  .actions{margin-top:1rem}
+  section{margin-top:clamp(2rem,4vw,4rem);border-top:1px solid var(--ctl)}
+  .sec-title{margin:1.55rem 0 .45rem}
+  .question{display:grid;grid-template-columns:24% 1fr 1.4rem;gap:1em;padding:1.15rem 0;border-bottom:1px solid var(--rim);color:var(--bright);text-decoration:none}
+  .question span:first-child{color:var(--t-foam);font-weight:600}
+  .question:hover,.question span:last-child{color:var(--peach)}
+  section p{color:var(--muted);font-size:.86rem;margin-top:1rem}
+  nav{margin-top:2.4rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;font-size:.95rem}
+  @media(max-width:720px){.question{grid-template-columns:1fr 1rem;gap:.32rem}.question span:last-child{grid-area:1/2/3/3;align-self:center}}
+</style>

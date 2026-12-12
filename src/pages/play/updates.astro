@@ -7,11 +7,11 @@ const first = updates[0].year;
 ---
 
 <Layout
-  title="name that google update"
+  title="Name that Google update"
   description="A 10-round quiz on Google algorithm history, from Caffeine to the latest spam update. Name the update from its description, or put four in order."
   currentSlug="play"
 >
-  <GameFrame cmd="updates" title="name that google update" lede={`${updates.length} google updates, ${first} to now. name them, or put them in order. every answer links its source.`}>
+  <GameFrame cmd="updates" title="Name that Google update" lede={`Name the update or sort four by date. The quiz covers ${updates.length} updates going back to ${first}.`}>
     <Fragment slot="hud">
       <span>mode <b id="up-mode">classic</b></span>
       <span>round <b id="up-round">-</b></span>
@@ -285,7 +285,7 @@ const first = updates[0].year;
   }
 
   function shareText(): string {
-    return `name that google update (${mode}): ${score}/${ROUNDS}\n${verdict(score)}\nrobertjohnlora.com/play/updates/`;
+    return `Name that Google update (${mode}): ${score}/${ROUNDS}\n${verdict(score)}\nrobertjohnlora.com/play/updates/`;
   }
 
   function intro() {

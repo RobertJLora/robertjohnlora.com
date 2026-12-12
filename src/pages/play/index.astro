@@ -1,20 +1,32 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+const games = [
+  ['crawl','Crawl','Strategy','You’re Googlebot. Find the pages worth indexing before your crawl budget runs out.'],
+  ['serpdle','SERPdle','Daily puzzle','One five-letter search term. Six guesses. A fresh puzzle every day.'],
+  ['serpent','SERPent','Arcade','Snake for people who check their rankings too often. Eat your way to first place.'],
+  ['keywords','SEO intuition test','Quiz','Which phrase gets more searches? Pick a winner in ten pairs of real US keywords.'],
+  ['updates','Name that Google update','Trivia','Identify the algorithm from a clue or put four updates in order.'],
+];
 ---
-
-<Layout
-  title="Playground"
-  description="Small SEO games by Robert Lora: crawl a site as Googlebot, guess the daily SEO word, play snake, and test your search volume and Google update instincts."
-  currentSlug="play"
->
-  <p class="echo" aria-hidden="true"><span class="cwd">~/play</span><span class="chev"></span><span class="cmd">ls</span></p>
-  <h1 class="page-title">playground</h1>
-  <p class="lede">games and toys I built for fun. most of them are about search.</p>
-  <ul class="runs">
-    <li><a href="/play/crawl/"><span class="run-cmd">./crawl</span><span class="run-title">crawl</span><span class="run-desc">you're googlebot on a crawl budget. index the good pages, rescue the orphans, dodge redirect loops and noindex traps.</span><span class="run-keys"><kbd>arrows</kbd>, <kbd>WASD</kbd> or <kbd>hjkl</kbd>, tap on phone</span><span class="run-go" aria-hidden="true">run</span></a></li>
-    <li><a href="/play/serpdle/"><span class="run-cmd">./serpdle</span><span class="run-title">serpdle</span><span class="run-desc">one five-letter SEO word a day, six guesses. same word for everyone.</span><span class="run-keys">type, <kbd>enter</kbd> to guess</span><span class="run-go" aria-hidden="true">run</span></a></li>
-    <li><a href="/play/serpent/"><span class="run-cmd">./serpent</span><span class="run-title">serpent</span><span class="run-desc">snake, but you're climbing the SERP. unlockable colors and achievements.</span><span class="run-keys"><kbd>arrows</kbd> or <kbd>WASD</kbd>, swipe on phone</span><span class="run-go" aria-hidden="true">run</span></a></li>
-    <li><a href="/play/updates/"><span class="run-cmd">./updates</span><span class="run-title">name that google update</span><span class="run-desc">panda to the latest core update. guess it from the description, or put them in order.</span><span class="run-go" aria-hidden="true">run</span></a></li>
-    <li><a href="/play/keywords/"><span class="run-cmd">./keywords</span><span class="run-title">seo intuition test</span><span class="run-desc">which keyword gets searched more? real US volumes from ahrefs, pulled october 2026.</span><span class="run-keys"><kbd>←</kbd> <kbd>→</kbd> to pick</span><span class="run-go" aria-hidden="true">run</span></a></li>
+<Layout title="Playground" description="Five small search games by Robert Lora. Play as Googlebot, guess the daily word, or test your SEO instincts." currentSlug="play">
+  <h1 class="page-title">Playground</h1>
+  <p class="lede">I spend most days trying to figure out what Google does. Sometimes I turn it into a game.</p>
+  <ul class="games">
+    {games.map(([slug,name,genre,desc])=><li><a href={'/play/'+slug+'/'}>
+      <span class="genre">{genre}</span>
+      <span><strong>{name}</strong>{desc}</span>
+      <span class="go">Play →</span>
+    </a></li>)}
   </ul>
 </Layout>
+<style>
+  .games{border-top:1px solid var(--ctl)}
+  .games a{display:grid;grid-template-columns:20% 1fr auto;align-items:center;gap:1.25rem;padding:1.42rem 0;border-bottom:1px solid var(--rim);color:var(--muted);text-decoration:none}
+  .genre{font-weight:600;color:var(--t-foam)}
+  li:nth-child(even) .genre{color:var(--t-iris)}
+  strong{display:block;color:var(--bright);font:650 clamp(1.35rem,1.8vw,1.7rem)/1.2 Geist,system-ui,sans-serif;letter-spacing:-.03em;margin-bottom:.3em}
+  .go{color:var(--peach);white-space:nowrap;font-weight:600}
+  .games a:hover strong,.games a:focus-visible strong{color:var(--peach)}
+  @media(prefers-reduced-motion:no-preference){.go{transition:transform .18s ease}.games a:hover .go{transform:translateX(4px)}}
+  @media(max-width:720px){.games a{grid-template-columns:1fr auto;gap:.5rem}.genre,.go{font-size:.87rem}.go{grid-area:1/2}.games span:nth-child(2){grid-column:1/-1}}
+</style>

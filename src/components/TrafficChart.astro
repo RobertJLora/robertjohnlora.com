@@ -1,0 +1,51 @@
+---
+import { series } from '../data/traffic';
+const compact = new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:2});
+const format = (n:number) => n>=1000000 ? compact.format(n) : Math.round(n/1000)+'K';
+---
+<fieldset class="traffic">
+  <legend>Estimated organic visits per year</legend>
+  <div class="choices">
+    {series.map(({id,label},i)=><label><input type="radio" name="site" aria-label={label} value={id} checked={i===0}/>{id==='chamber' ? <span>Chamber<span class="suffix">ofCommerce.org</span></span> : label}</label>)}
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    {series.map(({id,label,values})=>
+      <ol class={'chart '+id} aria-label={label}>
+        {values.map((n,i)=><li style={'--size:'+n/17000+'%'} title={(i+2019)+' · '+n.toLocaleString('en-US')+' estimated visits'}>
+          <span aria-hidden="true">{format(n)}</span>
+          <i aria-hidden="true"></i>
+          <b>{i+2019}</b><span class="sr-only">{n.toLocaleString('en-US')} visits</span>
+        </li>)}
+      </ol>
+    )}
+  </div>
+</fieldset>
+<style>
+  .traffic{min-width:0;container-type:inline-size}
+  legend{color:var(--bright);font-weight:550;margin-bottom:.75rem}
+  .choices{display:flex;flex-wrap:wrap;gap:.45rem}
+  label{display:inline-flex;align-items:center;position:relative;cursor:pointer;min-height:40px;padding:.4rem .8rem;font-size:.84rem;letter-spacing:-.03em;color:var(--muted);border:1px solid var(--rim);border-radius:7px}
+  label:hover{color:var(--bright);border-color:var(--ctl)}
+  input{position:absolute;width:1px;height:1px;opacity:0}
+  label:has(:checked){color:var(--peach);background:color-mix(in srgb,var(--peach) 11%,transparent);border-color:transparent}
+  label:has(:focus-visible){outline:2px solid var(--t-foam);outline-offset:3px}
+  .chart{display:none;list-style:none;padding:0;margin:1.55rem 0 0;gap:3%;height:clamp(175px,44cqw,248px);background:repeating-linear-gradient(0deg,var(--rim) 0px 1px,transparent 1px 22%);background-position:0 -1.9rem}
+  .traffic:has([value="combined"]:checked) .combined,
+  .traffic:has([value="namechk"]:checked) .namechk,
+  .traffic:has([value="chamber"]:checked) .chamber{display:flex}
+  li{display:flex;flex:1;align-items:center;justify-content:end;flex-direction:column;gap:.4rem;font-size:clamp(.71rem,3cqw,.94rem);color:var(--bright);min-width:0}
+  li span{background:var(--base);font-weight:550}
+  li b{font-weight:400;color:var(--muted)}
+  li i{display:block;width:79%;height:calc(var(--size)*.76);border-radius:3px 3px 0 0;background:var(--t-foam);transform-origin:bottom}
+  li:last-child i,li:hover i{background:var(--peach)}
+  li:hover span{color:var(--peach)}
+  @container(max-width:450px){
+    .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem}
+    .suffix{display:none}
+    label{justify-content:center;font-size:clamp(.72rem,3.8cqw,.87rem);padding-inline:.1rem;min-height:44px}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    li i{animation:settle .26s ease-out}
+    @keyframes settle{from{transform:scaleY(.9);opacity:.5}}
+  }
+</style>

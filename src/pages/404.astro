@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 
 const tabs = [
-  ['about', '/'], ['work', '/case-studies/'], ['builds', '/builds/'], ['umbra', '/umbra/'], ['mdw', '/mdw/'], ['mdview', '/mdview/'],
+  ['builds', '/builds/'], ['umbra', '/umbra/'], ['mdw', '/mdw/'], ['mdview', '/mdview/'],
   ['play', '/play/'], ['notes', '/resources/'], ['contact', '/quick-links/'],
 ];
 ---
@@ -14,9 +14,10 @@ const tabs = [
   noindex={true}
 >
   <p class="echo" aria-hidden="true"><span class="cwd">~</span><span class="chev"></span><span class="cmd" data-missing>this-page</span></p>
-  <p class="err">zsh: command not found: <span data-missing>this-page</span></p>
-  <h1 class="page-title">page not found</h1>
-  <p class="lede">looks like this page wandered off. the link might be broken, or the page was moved somewhere else.</p>
+  <p class="err">404 · <span data-missing>this-page</span></p>
+  <h1 class="page-title">Page not found</h1>
+  <p class="lede">That address doesn’t lead anywhere. Try one of these instead.</p>
+  <p class="actions"><a class="btn btn-primary" href="/">Go home →</a><a class="btn" href="/case-studies/">See my work</a></p>
   <nav aria-label="sections">
     <ul class="tab-links">
       {tabs.map(([label, href]) => <li><a class="chip" href={href}>{label}</a></li>)}

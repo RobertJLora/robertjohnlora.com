@@ -1,0 +1,41 @@
+---
+const options = [
+  {id:'variants',label:'Name + variants',before:381,after:827},
+  {id:'exact',label:'Exact name only',before:1286,after:1834},
+];
+---
+<fieldset>
+  <legend>Which brand searches should we exclude?</legend>
+  <div class="choices">
+    {options.map(({id,label},i)=><label><input type="radio" name="exclude" value={id} checked={i===0}/>{label}</label>)}
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    {options.map(({id,before,after})=><div class={'result '+id}>
+      <div class="metric"><strong>+{Math.round(100*(after/before-1))}%</strong> {after-before} more clicks</div>
+      <div class="graph">
+        {[before,after].map((n,i)=><div class="row"><span>{2025+i}</span><span class="rail"><i style={'width:'+n/20+'%'}></i></span><b>{n.toLocaleString('en-US')}</b></div>)}
+      </div>
+    </div>)}
+  </div>
+</fieldset>
+<style>
+  fieldset{min-width:0;container-type:inline-size;margin-bottom:1.3rem}
+  legend{font-weight:550;color:var(--bright)}
+  .choices{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0 1.15rem}
+  label{position:relative;display:inline-flex;align-items:center;cursor:pointer;font-size:.85rem;letter-spacing:-.03em;color:var(--muted);border:1px solid var(--rim);border-radius:7px;min-height:44px;padding:.4rem .8rem}
+  label:hover{color:var(--bright);border-color:var(--ctl)}
+  input{position:absolute;opacity:0;width:1px;height:1px}
+  label:has(:checked){color:var(--peach);background:color-mix(in srgb,var(--peach) 11%,transparent);border-color:transparent}
+  label:has(:focus-visible){outline:2px solid var(--t-foam);outline-offset:3px}
+  .result{display:none;grid-template-columns:16ch minmax(0,1fr);align-items:center;gap:1em}
+  fieldset:has([value="variants"]:checked) .variants,fieldset:has([value="exact"]:checked) .exact{display:grid}
+  .metric{color:var(--muted);font-size:.88rem}
+  strong{display:block;font:680 2.45rem/1.1 Geist,system-ui,sans-serif;letter-spacing:-.05em;color:var(--t-foam)}
+  .row{display:grid;grid-template-columns:4ch 1fr 5ch;align-items:center;gap:1em;font-size:.88rem;margin:.32rem 0}
+  b{text-align:right;font-weight:550}
+  .rail{background:var(--rim)}
+  i{display:block;height:.65rem;background:var(--t-iris);transform-origin:left}
+  .row:last-child i{background:var(--t-foam)}
+  @container(max-width:480px){.choices{display:grid;grid-template-columns:1fr 1fr;gap:.32rem}label{padding-inline:.18rem;font-size:clamp(.73rem,3.9cqw,.85rem);justify-content:center}.result{grid-template-columns:1fr;gap:.45rem}.metric{display:flex;align-items:center;gap:1em;flex-wrap:wrap}}
+  @media(prefers-reduced-motion:no-preference){i{animation:change .22s ease-out}@keyframes change{from{transform:scaleX(.88)}}}
+</style>

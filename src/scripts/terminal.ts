@@ -40,103 +40,19 @@ lightQuery.addEventListener('change', (e) => {
   if (!storedTheme()) applyTheme(e.matches ? 'day' : 'night');
 });
 
-/* ---------- Portrait: resolves from big blocks to the photo, like a terminal drawing an image ---------- */
-const portrait = document.querySelector<HTMLElement>('[data-portrait]');
-if (portrait) {
-  const img = portrait.querySelector('img') as HTMLImageElement;
-  const canvas = portrait.querySelector('canvas') as HTMLCanvasElement;
+// Keep the full photo until the visitor chooses the pixel version.
+const frame = document.querySelector<HTMLElement>('[data-portrait]');
+const portrait = frame?.querySelector('button');
+portrait?.addEventListener('click', () => {
+  const img = frame!.querySelector('img')!;
+  const canvas = frame!.querySelector('canvas')!;
   const ctx = canvas.getContext('2d');
-  const steps = [6, 10, 16, 26, 42, 68, 110];
-  let run = 0;
-  const decode = () => {
-    if (!ctx || reduceMotion.matches || !img.naturalWidth) return;
-    const mine = ++run;
-    const size = canvas.width;
-    portrait.classList.add('is-decoding');
-    ctx.imageSmoothingEnabled = false;
-    steps.forEach((n, i) => {
-      setTimeout(() => {
-        if (mine !== run) return;
-        ctx.imageSmoothingEnabled = true;
-        ctx.drawImage(img, 0, 0, n, n);
-        ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(canvas, 0, 0, n, n, 0, 0, size, size);
-      }, i * 85);
-    });
-    setTimeout(() => { if (mine === run) portrait.classList.remove('is-decoding'); }, steps.length * 85);
-  };
-  if (img.complete) decode(); else img.addEventListener('load', decode, { once: true });
-  portrait.addEventListener('click', decode);
-
-  /* The photo's four planes drift a few pixels apart as the page scrolls: wallpaper least,
-     monitors most. A fine pointer adds a small sideways drift. Reduced motion keeps it still. */
-  const stage = portrait.querySelector<HTMLElement>('[data-portrait-layers]');
-  const planes = stage ? [...stage.querySelectorAll<HTMLImageElement>('img')] : [];
-  if (stage && planes.length) {
-    const rates = [0.15, 0.35, 0.65, 1];
-    const loaded = (el: HTMLImageElement) => (el.complete && el.naturalWidth
-      ? Promise.resolve()
-      : new Promise<void>((res, rej) => {
-          el.addEventListener('load', () => res(), { once: true });
-          el.addEventListener('error', () => rej(), { once: true });
-        })).then(() => el.decode?.().catch(() => {}));
-    Promise.all(planes.map(loaded)).then(() => {
-      stage.classList.add('is-ready');
-      if (reduceMotion.matches) return;
-      let x = 0, tx = 0, queued = false;
-      const paint = () => {
-        queued = false;
-        const size = stage.offsetWidth;
-        const rise = Math.min(20, size * 0.12);
-        const start = Math.max(0, stage.getBoundingClientRect().top + scrollY - innerHeight);
-        const p = Math.min(1, Math.max(0, (scrollY - start) / (innerHeight * 0.35)));
-        x += (tx - x) * 0.12;
-        planes.forEach((el, i) => {
-          el.style.transform = `translate3d(${(-x * size * 0.025 * rates[i]).toFixed(2)}px, ${(-p * rise * rates[i]).toFixed(2)}px, 0)`;
-        });
-        if (Math.abs(tx - x) > 0.002) queue();
-      };
-      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
-      addEventListener('scroll', queue, { passive: true });
-      addEventListener('resize', queue);
-      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        addEventListener('pointermove', (e) => { tx = (e.clientX / innerWidth) * 2 - 1; queue(); }, { passive: true });
-      }
-      queue();
-    }).catch(() => {});
-  }
-}
-
-/* ---------- Proof numbers count up once, like a command printing its result ---------- */
-const nums = [...document.querySelectorAll<HTMLElement>('.proof .num')];
-if (nums.length && !reduceMotion.matches) {
-  nums.forEach((n) => {
-    const final = n.textContent || '';
-    const t0 = performance.now();
-    const dur = 900;
-    const frame = (t: number) => {
-      // rAF time can sit before t0; unclamped, the ease went negative and printed numbers like +-1570%.
-      const k = Math.min(1, Math.max(0, (t - t0) / dur));
-      const ease = 1 - (1 - k) ** 3;
-      n.textContent = final.replace(/\d[\d,]*/g, (d) => Math.round(Number(d.replace(/,/g, '')) * ease).toLocaleString('en-US'));
-      if (k < 1) requestAnimationFrame(frame);
-      else n.textContent = final;
-    };
-    requestAnimationFrame(frame);
-  });
-}
-
-/* ---------- "last login" line on the homepage, from this visitor's previous visit ---------- */
-const lastLogin = $('[data-last-login]');
-if (lastLogin) {
-  let prev: string | null = null;
-  try { prev = localStorage.getItem('last-login'); localStorage.setItem('last-login', new Date().toISOString()); } catch { /* storage blocked */ }
-  const fmt = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-  lastLogin.textContent = prev && !Number.isNaN(Date.parse(prev))
-    ? `last login: ${fmt.format(new Date(prev)).replace(/,/g, '').toLowerCase()} on ttys001. welcome back.`
-    : 'first login. click anything, or type help below.';
-  lastLogin.hidden = false;
-}
+  if (!ctx || !img.naturalWidth) return;
+  const show = portrait.getAttribute('aria-pressed') !== 'true';
+  if (show) ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  portrait.setAttribute('aria-pressed', String(show));
+  portrait.title = show ? 'Restore photo' : 'Pixelate my photo';
+});
 
 /* ---------- clock, in the visitor's own time zone (the site names no home city) ---------- */
 const clock = $<HTMLTimeElement>('#clock');
@@ -350,7 +266,7 @@ function helpOut(): Node[] {
     ['play crawl', 'jump straight into a game'],
     ['notes', 'resources and quotes'],
     ['contact', 'email, linkedin, github'],
-    ['cat chamber', 'open one case study'],
+    ['cat ai', 'open one case study'],
     ['open linkedin', 'open a link in a new tab'],
     ['theme day', 'switch to the light theme'],
     ['fortune', 'a random quote'],
@@ -473,7 +389,7 @@ function run(raw: string) {
         row(...[...Object.keys(EXTERNAL), ...GAMES].map((k) => chip(`open ${k}`, k))));
     }
     case 'whoami':
-      return print(cmd, line('robert lora. director of SEO at uSERP. I run SEO strategy for the team\'s 23 clients and have owned SEO for 19 brands since oct 2025.'), line('miami kid.', 'out-dim'));
+      return print(cmd, line('robert lora. director of SEO at uSERP. I lead our SEO team and build tools to track AI citations.'), line('miami kid.', 'out-dim'));
     case 'theme': {
       const want = ({ day: 'day', light: 'day', dawn: 'day', night: 'night', dark: 'night', moon: 'night' } as Record<string, 'day' | 'night'>)[a0];
       if (want) { setTheme(want); return print(cmd, line(`theme set to ${want}`, 'out-dim')); }

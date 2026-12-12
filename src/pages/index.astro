@@ -1,53 +1,74 @@
 ---
 import Layout from '../layouts/Layout.astro';
----
 
-<Layout
-  title="About Me"
-  description="Robert Lora, Director of SEO at uSERP. A former bank AML analyst from Miami who has owned SEO for 19 brands since October 2025 and tracks how AI search cites them."
-  currentSlug="about-me"
-  isHomepage={true}
->
-  <!-- The focused pane: the first screen. Its header is the tab's name, as in Rex. -->
-  <section class="pane hero" aria-labelledby="name">
-    <header class="pane-head"><span class="pane-label">about</span></header>
-    <div class="pane-body">
-      <div class="intro">
-        <h1 class="page-title name" id="name">robert lora</h1>
-        <p class="role">your buyers ask google and chatgpt. I make sure they find you.</p>
-        <p class="opener">a marketer who knows SEO. director of SEO at <a href="https://userp.io" target="_blank" rel="noopener noreferrer">uSERP</a>.</p>
-      </div>
-      <figure class="portrait-slot portrait" data-portrait>
-        <img src="/me-layered.webp" width="480" height="480" alt="robert lora" decoding="async" />
-        <div class="portrait-layers" data-portrait-layers aria-hidden="true">
-          <img src="/portrait/layer-0.webp" alt="" width="611" height="611" decoding="async" data-layer="0" />
-          <img src="/portrait/layer-1.webp" alt="" width="611" height="611" decoding="async" data-layer="1" />
-          <img src="/portrait/layer-2.webp" alt="" width="611" height="611" decoding="async" data-layer="2" />
-          <img src="/portrait/layer-3.webp" alt="" width="611" height="611" decoding="async" data-layer="3" />
+import '../styles/home.css';
+
+import { series } from '../data/traffic';
+const work = [
+  {slug:'portfolio', metric:'359K → 1.63M', title:'Estimated annual organic visits across two sites'},
+  {slug:'press', metric:'6,323 links', title:'From 328 campaigns, including coverage in The New York Times'},
+  {slug:'education', metric:'+117% YoY', title:'Google clicks excluding brand searches, Aug–Nov 2026'}
+].map(row=>({...row, href:"/case-studies/#"+row.slug}));
+const email = 'mailto:rjlora@gmail.com?subject=SEO%20question&body=Hi%20Robert%2C%0A%0AOur%20site%20is%20%0A%0AThe%20question%20we%27re%20trying%20to%20answer%20is%20';
+---
+<Layout title="Robert Lora" description="I lead SEO at uSERP. Explore search growth, digital PR campaigns and AI search audits." currentSlug="about-me" isHomepage={true}>
+  <section class="pane welcome" aria-labelledby="promise">
+    <header class="pane-head"><span class="pane-label">about</span><button hidden data-js-only type="button" class="shortcut" data-cmd="help" aria-label="Show terminal commands">&gt;<span class="terminal-mark" aria-hidden="true">_</span> help</button></header>
+    <div class="opening">
+      <div class="pitch">
+        <p class="byline"><b>Robert Lora</b> <span>/</span> Director of SEO at <a href="https://userp.io/">uSERP</a></p>
+        <h1 id="promise">I help buyers find you<br/> before they know<br/> your name.<i class="terminal-mark" aria-hidden="true"></i></h1>
+        <p class="explain">I show marketing teams where competitors beat them on Google and in <a href="/case-studies/#ai">ChatGPT</a>, and which pages to fix first.</p>
+        <div class="talk">
+          <a class="action" href={email}>Talk about your site <span aria-hidden="true">↗</span></a>
+          <a class="jump" href="#work">See the work <span aria-hidden="true">↓</span></a>
         </div>
-        <canvas width="480" height="480" aria-hidden="true"></canvas>
-      </figure>
-      <h2 class="sr-only">three results</h2>
-      <ul class="proof">
-        <li><a href="/case-studies/#chamber"><span class="num">16 → 74,530</span><span class="lbl">peak monthly organic traffic, chamberofcommerce.org</span><span class="go"><span class="go-text">see case</span><span class="go-chev" aria-hidden="true"></span></span></a></li>
-        <li><a href="/case-studies/#saas"><span class="num">14,388 → 28,774</span><span class="lbl">estimated non-branded traffic in six months, saas client</span><span class="go"><span class="go-text">see case</span><span class="go-chev" aria-hidden="true"></span></span></a></li>
-        <li><a href="/case-studies/#tours"><span class="num">271 → 1,892</span><span class="lbl">search clicks to two history articles, year over year, WWII tour operator</span><span class="go"><span class="go-text">see case</span><span class="go-chev" aria-hidden="true"></span></span></a></li>
-      </ul>
-      <p class="actions">
-        <a class="btn btn-primary" href="mailto:rjlora@gmail.com">email me</a>
-        <a class="btn" href="/case-studies/">see the work</a>
-      </p>
-      <!-- Wide about pane: drawn at the right of the pane's header row. Narrow: the last line under the buttons. -->
-      <p class="last-login" data-last-login hidden></p>
+        <figure class="portrait" data-portrait>
+          <img src="/me-layered.webp" width="960" height="960" fetchpriority="high" alt="Robert Lora at his desk" />
+          <canvas width="48" height="48" aria-hidden="true"></canvas>
+          <button type="button" data-js-only hidden aria-label="Toggle pixel portrait" aria-pressed="false" title="Pixelate my photo"></button>
+        </figure>
+      </div>
+      <section id="work" aria-labelledby="selected">
+        <div class="section-title"><h2 id="selected">Selected results</h2><a href="/case-studies/">All cases <span aria-hidden="true">→</span></a></div>
+        {work.map(({slug,metric,title,href})=>(
+          <details class="study" name="selected" id={slug}>
+            <summary><span class="when">{metric}</span><span>{title}</span><span class="plus" aria-hidden="true">+</span></summary>
+            <div class="inside">
+              {slug==='portfolio' && <>
+                <p>I led off-page SEO and digital PR at Wired Rhino. Across two of our sites, estimated annual organic visits grew from 358,979 in 2019 to 1,629,369 in 2023.</p>
+                <fieldset class="filters">
+                  <legend>Estimated organic visits by year</legend>
+                  {series.map(({id,label},i)=><><input id={id} type="radio" name="traffic" checked={i===0}/><label for={id}>{label}</label></>)}
+                  {series.map(({id,values,label})=>(
+                    <ol class={'totals '+id} aria-label={label}>{values.map((v,i)=>
+                      <li><span>{2019+i}</span><span class="track"><i style={'width:'+v/17000+'%'}></i></span><b>{v.toLocaleString('en-US')}</b></li>
+                    )}</ol>
+                  ))}
+                  <small>Ahrefs monthly estimates, all countries. I compared my first and last full calendar years at Wired Rhino.</small>
+                </fieldset>
+              </>}
+              {slug==='press' && <>
+                <p>I led a team that pitched original research to reporters. Our stories earned links from The New York Times, TIME, CBS News, Today.com and 96 local TV news sites.</p>
+                <p>One study on the safest cities for trick-or-treating earned 183 links. Our team’s total covers campaigns from November 2018 through July 2023 and includes syndicated stories.</p>
+              </>}
+               {slug==='education' && <>
+                <p>For an online education company, clicks rose from 381 to 827 over the same 91 days a year apart. I worked with the in-house team from June 2026.</p>
+                <p>One spelling of the company’s name slipped past the usual filter and accounted for 629 clicks. I excluded that spelling and other common variants from both periods.</p>
+              </>}
+              <a href={href}>Read the case <span aria-hidden="true">→</span></a>
+            </div>
+          </details>
+        ))}
+      </section>
     </div>
   </section>
-
   <!-- Three panes in a split. On a wide screen with a mouse they can be swapped, resized and zoomed
        (scripts/pane-layout.ts). Every word and link is in this static HTML in reading order; the script
        only changes where a pane is drawn and how big it is, never what is in the page. -->
   <div class="panes-split" data-split>
     <section class="pane" data-pane data-slot="b" aria-labelledby="fetch-title">
-      <header class="pane-head" title="drag to swap with another pane"><h2 class="pane-label" id="fetch-title">neofetch</h2><button class="icon-btn pane-btn swap-btn" type="button" aria-label="swap neofetch with the next pane" title="swap neofetch with the next pane"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h9.5M10 3l2.5 2.5L10 8M13 10.5H3.5M6 8l-2.5 2.5L6 13"/></svg></button><button class="icon-btn pane-btn zoom-btn" type="button" aria-label="zoom neofetch" title="zoom neofetch" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg></button></header>
+      <header class="pane-head" title="drag to swap with another pane"><h2 class="pane-label" id="fetch-title">at a glance</h2><button class="icon-btn pane-btn swap-btn" type="button" aria-label="swap at a glance with the next pane" title="swap at a glance with the next pane"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h9.5M10 3l2.5 2.5L10 8M13 10.5H3.5M6 8l-2.5 2.5L6 13"/></svg></button><button class="icon-btn pane-btn zoom-btn" type="button" aria-label="zoom at a glance" title="zoom at a glance" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg></button></header>
       <div class="pane-body">
         <div class="fetch">
           <div class="fetch-info">
@@ -55,13 +76,10 @@ import Layout from '../layouts/Layout.astro';
             <p class="fetch-rule" aria-hidden="true">─────────────</p>
             <dl class="kv">
               <div><dt>role</dt><dd>director of SEO at uSERP</dd></div>
-              <div><dt>agency</dt><dd>a link building and SEO agency</dd></div>
-              <div><dt>team</dt><dd>SEO for 23 clients</dd></div>
-              <div><dt>owned</dt><dd>SEO for 19 brands since oct 2025</dd></div>
-              <div><dt>career</dt><dd>30 brands owned or co-led, 50+ worked on</dd></div>
-              <div><dt>roots</dt><dd>miami kid</dd></div>
-              <div><dt>published</dt><dd><a href="https://sitebulb.com/resources/authors/robert-lora/" target="_blank" rel="noopener noreferrer">sitebulb, aug 2025</a></dd></div>
-              <div><dt>builds</dt><dd>umbra, mdw, mdview and more</dd></div>
+              <div><dt>career</dt><dd>led or co-led SEO for 30 brands</dd></div>
+              <div><dt>roots</dt><dd>Miami kid</dd></div>
+              <div><dt>published</dt><dd><a href="https://sitebulb.com/resources/authors/robert-lora/" target="_blank" rel="noopener noreferrer">Sitebulb</a></dd></div>
+              <div><dt>builds</dt><dd><a href="/umbra/">Umbra</a>, <a href="/mdw/">mdw</a>, <a href="/mdview/">mdview</a></dd></div>
             </dl>
             <p class="swatches" aria-hidden="true"><i class="s0"></i><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i><i class="s6"></i><i class="s7"></i></p>
           </div>
@@ -72,26 +90,33 @@ import Layout from '../layouts/Layout.astro';
     <section class="pane" data-pane data-slot="a" aria-labelledby="path-title">
       <header class="pane-head" title="drag to swap with another pane"><h2 class="pane-label" id="path-title">the path here</h2><button class="icon-btn pane-btn swap-btn" type="button" aria-label="swap the path here with the next pane" title="swap the path here with the next pane"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h9.5M10 3l2.5 2.5L10 8M13 10.5H3.5M6 8l-2.5 2.5L6 13"/></svg></button><button class="icon-btn pane-btn zoom-btn" type="button" aria-label="zoom the path here" title="zoom the path here" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg></button></header>
       <div class="pane-body prose">
-        <ol class="path">
-          <li><span class="when">5 years</span><span class="what">BSA/AML compliance at two miami banks, starting at the miami agency of peru's largest bank, catching money launderers.</span></li>
-          <li><span class="when">then</span><span class="what">quit, left miami to backpack through asia and europe.</span></li>
-          <li><span class="when">montenegro</span><span class="what">taught myself SEO by building a travel blog.</span></li>
-          <li><span class="when">2018</span><span class="what">first agency gig at organic growth marketing, on <a href="https://www.bigcommerce.com/" target="_blank" rel="noopener noreferrer">bigcommerce</a> before its IPO.</span></li>
-          <li><span class="when">5.5 years</span><span class="what">wired rhino. led off-page SEO for its sites. chamberofcommerce.org's estimated traffic went from 16 a month to a 74,530 peak.</span></li>
-          <li><span class="when">2025</span><span class="what">SEO lead at <a href="https://orcascan.com" target="_blank" rel="noopener noreferrer">orca scan</a>, 50,000+ orgs on their barcode platform. then senior SEO strategist/manager at <a href="https://seeker.digital/" target="_blank" rel="noopener noreferrer">seeker digital</a>, where I worked with sitebulb on its free enterprise SEO course and launch package: <a href="https://sitebulb.com/resources/guides/enterprise-seo-challenges-the-complexity-tax-how-to-break-free/" target="_blank" rel="noopener noreferrer">wrote the guide to enterprise SEO's "complexity tax"</a>, joined the sept 2025 webinar panel and built a companion GPT. sitebulb also quoted me three times in its guide to <a href="https://sitebulb.com/resources/guides/seo-storytelling-turning-jargon-into-stories-that-win-sprints/" target="_blank" rel="noopener noreferrer">SEO storytelling</a>.</span></li>
-          <li><span class="when">now</span><span class="what">director of SEO at <a href="https://userp.io" target="_blank" rel="noopener noreferrer">uSERP</a> since oct 2025. I lead the agency's SEO team: strategy, SOPs, biweekly 1:1s and delivery reviews. I've owned SEO for 19 brands, including a national RV rental brand with 1.5M google clicks a year, and I track how google AI overviews, chatgpt and gemini cite them.</span></li>
-          <li><span class="when">this year</span><span class="what">wrote the agency's playbook for AI search engagements (apr), designed our five-stage hiring process for senior SEOs (653 sourced, 561 scored), and owned the question set for our <a href="https://userp.io/link-building/state-of-backlinks-for-seo/" target="_blank" rel="noopener noreferrer">state of backlinks 2026</a> report (116 respondents, sep).</span></li>
-        </ol>
+        <p>I spent five years investigating money laundering at two Miami banks. Then I quit, went backpacking, and taught myself SEO in Montenegro by building a travel blog.</p>
+        <p>My first agency job was working on BigCommerce in 2018. Later, I led digital PR for a portfolio of sites including <a href="/case-studies/#chamber">ChamberofCommerce.org</a>.</p>
+        <p>Today I lead the SEO team at <a href="https://userp.io/">uSERP</a>. I decide which pages to prioritize, review the team’s work, and build tools to answer questions like <a href="/builds/">which sources ChatGPT cites</a>.</p>
+        <p>One thing I wish more SEOs talked about is how hard it can be to get a fix shipped. I wrote about that for <a href="https://sitebulb.com/resources/guides/enterprise-seo-challenges-the-complexity-tax-how-to-break-free/">Sitebulb</a>.</p>
+
       </div>
     </section>
 
     <section class="pane" data-pane data-slot="c" aria-labelledby="into-title">
-      <header class="pane-head" title="drag to swap with another pane"><h2 class="pane-label" id="into-title">currently into</h2><button class="icon-btn pane-btn swap-btn" type="button" aria-label="swap currently into with the next pane" title="swap currently into with the next pane"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h9.5M10 3l2.5 2.5L10 8M13 10.5H3.5M6 8l-2.5 2.5L6 13"/></svg></button><button class="icon-btn pane-btn zoom-btn" type="button" aria-label="zoom currently into" title="zoom currently into" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg></button></header>
+      <header class="pane-head" title="drag to swap with another pane"><h2 class="pane-label" id="into-title">after hours</h2><button class="icon-btn pane-btn swap-btn" type="button" aria-label="swap after hours with the next pane" title="swap after hours with the next pane"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h9.5M10 3l2.5 2.5L10 8M13 10.5H3.5M6 8l-2.5 2.5L6 13"/></svg></button><button class="icon-btn pane-btn zoom-btn" type="button" aria-label="zoom after hours" title="zoom after hours" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg></button></header>
       <div class="pane-body prose">
-        <p>building tools with claude code: MCP servers, multi-agent research tools, and three open-source apps, <a href="/umbra/">umbra</a>, <a href="/mdw/">mdw</a> and <a href="/mdview/">mdview</a>. I don't really separate "doing SEO" from "building the tools to do it" anymore.</p>
-        <p>when I'm not in search console I'm dancing salsa, working out, or building things with <a href="/builds/">claude code</a>. calisthenics or weights every day keep me regulated and happy.</p>
+        <p>I dance salsa, lift weights, and occasionally turn work into a game. In <a href="/play/crawl/">Crawl</a>, you’re Googlebot and you’re running out of time.</p>
       </div>
     </section>
     <div class="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-label="resize panes" aria-valuemin="32" aria-valuemax="72" aria-valuenow="36"></div>
   </div>
+  <section class="pane closing"><h2>What are you trying to figure out?</h2>
+    <p>Send me your URL and one question about your site.</p>
+    <a class="action" href={email}>Email Robert ↗</a> <a href="https://linkedin.com/in/robert-john-lora">LinkedIn ↗</a>
+  </section>
 </Layout>
+
+<script>
+  function revealStudy() {
+    const study = document.getElementById(location.hash.slice(1));
+    if (study instanceof HTMLDetailsElement && study.matches('.study')) study.open = true;
+  }
+  revealStudy();
+  addEventListener('hashchange', revealStudy);
+</script>
