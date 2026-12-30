@@ -34,7 +34,7 @@ const shots = [
     <p>The extension needs a helper, a small free program on your computer that your AI tool starts. It works with AI tools that can start a local MCP (Model Context Protocol) server, such as Claude Code, Claude Desktop, Cursor, and Codex.</p>
 
     {!STORE_HAS_07 && (
-      <p class="old-version"><strong>This page describes version 0.7.</strong> Until it's approved, the Chrome Web Store gives you 0.6.13. That version doesn't hide passwords from agents, has no Pause agents button, and can't fill in a whole form in one call. It also closes a tab that an agent took over when the agent is done, so don't point it to a tab you want to keep. To disconnect agents in 0.6.13, turn off <strong>Enable loopback scanning</strong> in Umbra's settings, then choose <strong>Save And Reconnect</strong>.</p>
+      <p class="old-version"><strong>This page describes version 0.7.</strong> Until it's approved, the Chrome Web Store gives you 0.6.13. That version doesn't hide passwords from agents or check that the helper is yours. It has no Pause agents button and no tool for filling in a whole form, and taking back site access doesn't stop its screenshots or JavaScript. It also closes a tab that an agent took over when the agent is done, and an agent cleaning up a tab group can close your own tabs in it. Don't point it to a tab you want to keep. To disconnect agents in 0.6.13, turn off <strong>Enable loopback scanning</strong> in Umbra's settings, then choose <strong>Save And Reconnect</strong>.</p>
     )}
 
     <h2 class="sec-title">Why you can leave it open beside you</h2>
@@ -43,7 +43,7 @@ const shots = [
         <li><span class="ls-name">Its own tabs</span><span class="ls-desc">An agent can read and use only the tabs it opened or took over. Two agents can't share a tab.</span></li>
         <li><span class="ls-name">In the background</span><span class="ls-desc">It opens pages, clicks, and types behind your work. Umbra tells agents to bring Chrome forward only when you ask to see it.</span></li>
         <li><span class="ls-name">Easy to stop</span><span class="ls-desc">The Umbra icon in the toolbar lists every tab an agent has. <strong>Pause agents</strong> stops them all.</span></li>
-        <li><span class="ls-name">Passwords hidden</span><span class="ls-desc">When an agent reads a page, Umbra hides the values it recognizes as passwords, one-time codes, and card numbers.</span></li>
+        <li><span class="ls-name">Passwords hidden</span><span class="ls-desc">When an agent reads a page, Umbra hides what's in the password, one-time code, and card fields it recognizes.</span></li>
         <li><span class="ls-name">Local</span><span class="ls-desc">The extension talks only to the helper on your computer. There's no account, no ads, and no analytics.</span></li>
       </ul>
       <figure class="shot popup">
@@ -84,25 +84,25 @@ const shots = [
         <p>Umbra says <strong>Ready</strong> within about 15 seconds. Try asking your AI tool: "Open example.com in my Chrome and summarize it."</p>
       </li>
     </ol>
-    <p>If it doesn't say Ready, run <code>node cli.js doctor</code> in the same folder. It tells you what to fix first. The <a href={`${REPO}/blob/main/docs/install.md`} target="_blank" rel="noopener noreferrer">install guide</a> covers everything else.</p>
+    <p>If it doesn't say Ready, run <code>node cli.js doctor</code> in the same folder. It lists what to try, but it can't check site access. Umbra's settings page shows that. The <a href={`${REPO}/blob/main/docs/install.md`} target="_blank" rel="noopener noreferrer">install guide</a> covers everything else.</p>
 
     <h2 class="sec-title">What's new in 0.7</h2>
     <ul class="plain">
       <li>One setup command, and a new settings page that shows which step is left.</li>
       <li>A new popup that lists each agent's tabs and pauses all agents with one button.</li>
-      <li>An agent can fill in a whole form in one call. If a field fails, the form isn't sent.</li>
+      <li>An agent can fill in up to 50 fields of a form in one call. If one of them fails, that call doesn't submit the form. The fields that worked stay filled in.</li>
       <li>It can repeat the same steps for a list of up to 100 items.</li>
-      <li>The helper now proves it has your key when it connects. Older helpers can still connect until you've used an updated one.</li>
-      <li>Password, one-time code, and card fields are hidden when an agent reads a page.</li>
+      <li>The helper now proves it has your key when it connects. Older helpers are refused. If you saved your key before you updated the extension, an older one can still connect until an updated one has.</li>
+      <li>When an agent reads a page, it no longer gets what's in the password, one-time code, and card fields Umbra recognizes.</li>
       <li>A tab an agent took over stays open when the agent is done.</li>
     </ul>
-    <p>Already use Umbra? Update the helper too. Run <code>git pull && npm install</code> in its <code>mcp-server</code> folder, then restart your AI tool.</p>
+    <p>Already use Umbra? Update the helper too. Run <code>git pull && npm install</code> in its <code>mcp-server</code> folder, then restart your AI tool. If you built the native helper, build it again too. The <a href={`${REPO}/blob/main/docs/install.md#update`} target="_blank" rel="noopener noreferrer">install guide</a> has the commands.</p>
 
     <h2 class="sec-title">What to know first</h2>
     <ul class="plain">
       <li>An agent can see the titles and addresses of your other open tabs. It can also take one over, and Umbra doesn't ask you first.</li>
       <li>Your AI tool may send what it reads, page text and screenshots included, to the company that runs it.</li>
-      <li>Hidden values can still show up in a screenshot, or be read by JavaScript an agent runs. Umbra can also miss a password field with an unusual name.</li>
+      <li>What Umbra hides in a field can still show up in a screenshot or elsewhere in the page's text, and JavaScript an agent runs can read it. Umbra can also miss a field with an unusual name, such as one for a one-time code.</li>
       <li>Pause agents stops what agents are doing and disconnects them. Their tabs stay open, and JavaScript that has already started in a page can still finish.</li>
       <li>You can take back site access in <code>chrome://extensions</code>. Agents then can't read pages, click, take screenshots, or run JavaScript. They can still open tabs and see titles and addresses.</li>
       <li>Chrome shows a debugging banner during some actions, such as background screenshots and recordings.</li>
