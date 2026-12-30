@@ -3,6 +3,8 @@ import Layout from '../layouts/Layout.astro';
 
 const STORE = 'https://chromewebstore.google.com/detail/umbra-browser-control-for/ccpcgfdklaihmikbpnnifegfonaojhli';
 const REPO = 'https://github.com/RobertJLora/umbra';
+// Temporary. The store still gives out 0.6.13. Set this to true once 0.7 is approved there, and both notes about the older version go away.
+const STORE_HAS_07 = false;
 const shots = [
   { src: '/umbra/own-tabs.webp', alt: 'Illustration titled "It only touches its own tabs." A Chrome tab strip with Mail and Bank in the dark, and an agent\'s tab group named Invoices lit up beside them.', caption: "The tabs an agent opens sit in a group of their own" },
   { src: '/umbra/background.webp', alt: 'Illustration titled "It stays in the background." A note is being typed in front while an agent fills in a sign-up form in a Chrome window behind it.', caption: 'You keep typing while an agent works behind you' },
@@ -29,14 +31,18 @@ const shots = [
     </figure>
 
     <p>Ask your AI tool to open a page and summarize it, fill in a form, or save a screenshot. It uses the sites you're already signed in to.</p>
-    <p>The extension needs a helper, a small free program on your computer that your AI tool starts. It works with AI tools that support MCP (Model Context Protocol), such as Claude Code, Claude Desktop, Cursor, and Codex.</p>
+    <p>The extension needs a helper, a small free program on your computer that your AI tool starts. It works with AI tools that can start a local MCP (Model Context Protocol) server, such as Claude Code, Claude Desktop, Cursor, and Codex.</p>
+
+    {!STORE_HAS_07 && (
+      <p class="old-version"><strong>This page describes version 0.7.</strong> Until it's approved, the Chrome Web Store gives you 0.6.13. That version doesn't hide passwords from agents and has no Pause agents button. To disconnect agents in 0.6.13, turn off <strong>Enable loopback scanning</strong> in Umbra's settings, then choose <strong>Save And Reconnect</strong>.</p>
+    )}
 
     <h2 class="sec-title">Why you can leave it open beside you</h2>
     <div class="safe">
       <ul class="ls-list">
         <li><span class="ls-name">Its own tabs</span><span class="ls-desc">An agent can read and use only the tabs it opened or took over. Two agents can't share a tab.</span></li>
         <li><span class="ls-name">In the background</span><span class="ls-desc">It opens pages, clicks, and types behind your work. Umbra tells agents to bring Chrome forward only when you ask to see it.</span></li>
-        <li><span class="ls-name">Easy to stop</span><span class="ls-desc">The Umbra icon in the toolbar lists every tab an agent has. <strong>Pause agents</strong> disconnects them all.</span></li>
+        <li><span class="ls-name">Easy to stop</span><span class="ls-desc">The Umbra icon in the toolbar lists every tab an agent has. <strong>Pause agents</strong> stops them all.</span></li>
         <li><span class="ls-name">Passwords hidden</span><span class="ls-desc">When an agent reads a page, Umbra hides the values it recognizes as passwords, one-time codes, and card numbers.</span></li>
         <li><span class="ls-name">Local</span><span class="ls-desc">The extension talks only to the helper on your computer. There's no account, no ads, and no analytics.</span></li>
       </ul>
@@ -56,7 +62,7 @@ const shots = [
     </div>
 
     <h2 class="sec-title" id="setup">Set it up in three steps</h2>
-    <p>You need a Mac or Linux computer, Chrome 121 or newer, and Node.js 20 or newer.</p>
+    <p>You need a Mac or Linux computer, Git, Chrome 121 or newer, and Node.js 20 or newer. Your AI tool has to run on that computer too, so one that runs only on a website won't work.</p>
     <ol class="steps">
       <li>
         <h3>Get the helper</h3>
@@ -68,6 +74,10 @@ const shots = [
       <li>
         <h3>Pair the extension</h3>
         <p>Add Umbra from the <a href={STORE} target="_blank" rel="noopener noreferrer">Chrome Web Store</a>. Its settings page opens by itself. Paste the key, choose <strong>Save and reconnect</strong>, then <strong>Grant site access</strong>. Chrome asks once, for all sites.</p>
+        <p>To keep the Umbra icon in the toolbar, choose the puzzle icon in Chrome, then the pin next to Umbra.</p>
+        {!STORE_HAS_07 && (
+          <p class="old-version">If your settings page looks different, you have version 0.6.13. The steps are the same: paste the key, choose <strong>Save And Reconnect</strong>, then <strong>Grant Site Access</strong>. After step 3 it says Connected instead of Ready.</p>
+        )}
       </li>
       <li>
         <h3>Restart your AI tool</h3>
@@ -83,6 +93,7 @@ const shots = [
       <li>An agent can fill in a whole form in one call. If a field fails, the form isn't sent.</li>
       <li>It can repeat the same steps for a list of up to 100 items.</li>
       <li>The helper now proves it has your key when it connects. Older helpers can still connect until you've used an updated one.</li>
+      <li>Password, one-time code, and card fields are hidden when an agent reads a page.</li>
       <li>A tab an agent took over stays open when the agent is done.</li>
     </ul>
     <p>Already use Umbra? Update the helper too. Run <code>git pull && npm install</code> in its <code>mcp-server</code> folder, then restart your AI tool.</p>
@@ -92,7 +103,8 @@ const shots = [
       <li>An agent can see the titles and addresses of your other open tabs. It can also take one over, and Umbra doesn't ask you first.</li>
       <li>Your AI tool may send what it reads, page text and screenshots included, to the company that runs it.</li>
       <li>Hidden values can still show up in a screenshot, or be read by JavaScript an agent runs. Umbra can also miss a password field with an unusual name.</li>
-      <li>To stop agents, use Pause agents. Taking back site access doesn't stop everything.</li>
+      <li>Pause agents stops what agents are doing and disconnects them. Their tabs stay open, and JavaScript that has already started in a page can still finish.</li>
+      <li>You can take back site access in <code>chrome://extensions</code>. Agents then can't read pages, click, take screenshots, or run JavaScript. They can still open tabs and see titles and addresses.</li>
       <li>Chrome shows a debugging banner during some actions, such as background screenshots and recordings.</li>
       <li>Umbra doesn't solve CAPTCHAs, and there's no Windows setup.</li>
       <li>Nobody outside the project has audited its security. The <a href={`${REPO}/blob/main/THREAT_MODEL.md`} target="_blank" rel="noopener noreferrer">threat model</a> says what is protected and what isn't.</li>
@@ -105,6 +117,9 @@ const shots = [
   .lead { margin-block: 2rem 1.75rem; }
   .safe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); gap: 2.5rem; align-items: start; }
   .safe .ls-list li { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); }
+  .old-version { border: 1px solid var(--hl); border-radius: 8px; background: var(--surface); padding: 0.75rem 1rem; }
+  .readme > .old-version { margin-block: 1.25rem 0; }
+  .steps p + p { margin-block-start: 0.75rem; }
   .pair { margin-block-start: 2rem; }
   #setup { scroll-margin-block-start: 1.5rem; }
   .steps { list-style: none; counter-reset: step; margin: 1.25rem 0; padding: 0; }
