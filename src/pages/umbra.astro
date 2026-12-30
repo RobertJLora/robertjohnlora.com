@@ -2,49 +2,125 @@
 import Layout from '../layouts/Layout.astro';
 
 const STORE = 'https://chromewebstore.google.com/detail/umbra-browser-control-for/ccpcgfdklaihmikbpnnifegfonaojhli';
+const REPO = 'https://github.com/RobertJLora/umbra';
 const shots = [
-  { src: '/umbra/1-hero.webp', alt: 'a local agent driving Chrome from the terminal', caption: 'a local agent driving chrome from the terminal', lead: true },
-  { src: '/umbra/5-terminal-mcp.webp', alt: 'MCP tool calls driving the browser', caption: 'MCP tool calls driving the browser' },
-  { src: '/umbra/2-no-focus-theft.webp', alt: 'Umbra runs in the background without stealing focus', caption: 'runs in the background without stealing focus' },
-  { src: '/umbra/3-tab-ownership.webp', alt: 'each session owns only the tabs it opened', caption: 'each session owns only the tabs it opened' },
-  { src: '/umbra/4-options-local.webp', alt: 'local-only pairing on a key you generate', caption: 'local-only pairing on a key you generate' },
+  { src: '/umbra/own-tabs.webp', alt: 'Illustration titled "It only touches its own tabs." A Chrome tab strip with Mail and Bank in the dark, and an agent\'s tab group named Invoices lit up beside them.', caption: "The tabs an agent opens sit in a group of their own" },
+  { src: '/umbra/background.webp', alt: 'Illustration titled "It stays in the background." A note is being typed in front while an agent fills in a sign-up form in a Chrome window behind it.', caption: 'You keep typing while an agent works behind you' },
 ];
 ---
 
 <Layout
   title="Umbra"
-  seoTitle="Umbra – Chrome Extension for Local AI Agents | Robert Lora"
-  description="Umbra lets a local AI agent work in Chrome while you use other apps. Each session stays in the tabs it opened. See the extension in action and get the source."
+  seoTitle="Umbra: Chrome Extension for Local AI Agents | Robert Lora"
+  description="Umbra lets your AI tool use the Chrome you're signed in to, in background tabs of its own. See what it can touch, set it up in three steps, and get the source."
   currentSlug="umbra"
 >
   <div class="readme">
     <h1 class="page-title">Umbra</h1>
-    <p class="lede">Give a local AI agent browser tools in Chrome. Umbra keeps each agent session in the tabs it opened and lets the browser stay in the background.</p>
+    <p class="lede">Umbra is a Chrome extension that lets your AI tool use the Chrome you're signed in to. It works in background tabs, so you can keep using yours.</p>
     <p class="actions">
       <a class="btn btn-primary" href={STORE} target="_blank" rel="noopener noreferrer">Chrome Web Store ↗</a>
-      <a class="btn" href="https://github.com/RobertJLora/umbra" target="_blank" rel="noopener noreferrer">View the source ↗</a>
+      <a class="btn" href="#setup">Set it up</a>
+      <a class="btn" href={REPO} target="_blank" rel="noopener noreferrer">View the source ↗</a>
     </p>
 
-    <h2 class="sec-title">How it works</h2>
-    <p>The extension handles browser actions. A companion server on your Mac makes those tools available to an MCP client.</p>
-    <p>They connect over <code>127.0.0.1</code> using a key you generate when pairing.</p>
+    <figure class="shot lead">
+      <a href="/umbra/your-chrome.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size image of an agent clicking an invoice"><img src="/umbra/your-chrome.webp" alt={'Illustration titled "Your AI works in your Chrome." An agent\'s pointer clicks the Invoice button on an orders page in a tab group named Invoices.'} width="1920" height="1200" fetchpriority="high" /></a>
+    </figure>
 
-    <h2 class="sec-title">See it in action</h2>
-    <div class="shots">
-      {shots.map((s, i) => (
-        <figure class:list={['shot', { 'shot-lead': s.lead }]}>
-          <a href={s.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size screenshot: ${s.caption}`}><img src={s.src} alt={s.alt} width="1280" height="800" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></a>
-          <figcaption>{s.caption} · <a href={s.src} target="_blank" rel="noopener noreferrer">Open full size ↗</a></figcaption>
+    <p>Ask your AI tool to open a page and summarize it, fill in a form, or save a screenshot. It uses the sites you're already signed in to.</p>
+    <p>The extension needs a helper, a small free program on your computer that your AI tool starts. It works with AI tools that support MCP (Model Context Protocol), such as Claude Code, Claude Desktop, Cursor, and Codex.</p>
+
+    <h2 class="sec-title">Why you can leave it open beside you</h2>
+    <div class="safe">
+      <ul class="ls-list">
+        <li><span class="ls-name">Its own tabs</span><span class="ls-desc">An agent can read and use only the tabs it opened or took over. Two agents can't share a tab.</span></li>
+        <li><span class="ls-name">In the background</span><span class="ls-desc">It opens pages, clicks, and types behind your work. Umbra tells agents to bring Chrome forward only when you ask to see it.</span></li>
+        <li><span class="ls-name">Easy to stop</span><span class="ls-desc">The Umbra icon in the toolbar lists every tab an agent has. <strong>Pause agents</strong> disconnects them all.</span></li>
+        <li><span class="ls-name">Passwords hidden</span><span class="ls-desc">When an agent reads a page, Umbra hides the values it recognizes as passwords, one-time codes, and card numbers.</span></li>
+        <li><span class="ls-name">Local</span><span class="ls-desc">The extension talks only to the helper on your computer. There's no account, no ads, and no analytics.</span></li>
+      </ul>
+      <figure class="shot popup">
+        <img src="/umbra/popup.webp" alt="The Umbra popup says Ready, 2 agents have 5 tabs open. It lists the tabs of each agent, with buttons for Pause agents and Settings below." width="1080" height="1323" loading="lazy" decoding="async" />
+        <figcaption>The toolbar popup, with sample tabs</figcaption>
+      </figure>
+    </div>
+
+    <div class="shots pair">
+      {shots.map((s) => (
+        <figure class="shot">
+          <a href={s.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size image: ${s.caption}`}><img src={s.src} alt={s.alt} width="1920" height="1200" loading="lazy" decoding="async" /></a>
+          <figcaption>{s.caption}</figcaption>
         </figure>
       ))}
     </div>
 
-    <h2 class="sec-title">Get Umbra for Chrome</h2>
-    <p>Install the extension from the <a href={STORE} target="_blank" rel="noopener noreferrer">Chrome Web Store</a>, then set up the companion server.</p>
-    <pre class="code"><code><span class="ln">git clone https://github.com/RobertJLora/umbra</span>
+    <h2 class="sec-title" id="setup">Set it up in three steps</h2>
+    <p>You need a Mac or Linux computer, Chrome 121 or newer, and Node.js 20 or newer.</p>
+    <ol class="steps">
+      <li>
+        <h3>Get the helper</h3>
+        <pre class="code"><code><span class="ln">git clone {REPO}</span>
 <span class="ln">cd umbra/mcp-server</span>
-<span class="ln">npm install</span>
-<span class="ln">node cli.js pair</span></code></pre>
-    <p><code>pair</code> prints a key for the extension's options page and configuration for your MCP client. The <a href="https://github.com/RobertJLora/umbra" target="_blank" rel="noopener noreferrer">repository has the full walkthrough</a>. You can also read the <a href="https://umbra-privacy.pages.dev">privacy details</a>.</p>
+<span class="ln">npm install && node cli.js setup</span></code></pre>
+        <p>Setup asks which AI tool you use, shows what it will add to that tool's settings, and prints a key. For Claude Code, it gives you one more command to run.</p>
+      </li>
+      <li>
+        <h3>Pair the extension</h3>
+        <p>Add Umbra from the <a href={STORE} target="_blank" rel="noopener noreferrer">Chrome Web Store</a>. Its settings page opens by itself. Paste the key, choose <strong>Save and reconnect</strong>, then <strong>Grant site access</strong>. Chrome asks once, for all sites.</p>
+      </li>
+      <li>
+        <h3>Restart your AI tool</h3>
+        <p>Umbra says <strong>Ready</strong> within about 15 seconds. Try asking your AI tool: "Open example.com in my Chrome and summarize it."</p>
+      </li>
+    </ol>
+    <p>If it doesn't say Ready, run <code>node cli.js doctor</code> in the same folder. It tells you what to fix first. The <a href={`${REPO}/blob/main/docs/install.md`} target="_blank" rel="noopener noreferrer">install guide</a> covers everything else.</p>
+
+    <h2 class="sec-title">What's new in 0.7</h2>
+    <ul class="plain">
+      <li>One setup command, and a new settings page that shows which step is left.</li>
+      <li>A new popup that lists each agent's tabs and pauses all agents with one button.</li>
+      <li>An agent can fill in a whole form in one call. If a field fails, the form isn't sent.</li>
+      <li>It can repeat the same steps for a list of up to 100 items.</li>
+      <li>The helper now proves it has your key when it connects. Older helpers can still connect until you've used an updated one.</li>
+      <li>A tab an agent took over stays open when the agent is done.</li>
+    </ul>
+    <p>Already use Umbra? Update the helper too. Run <code>git pull && npm install</code> in its <code>mcp-server</code> folder, then restart your AI tool.</p>
+
+    <h2 class="sec-title">What to know first</h2>
+    <ul class="plain">
+      <li>An agent can see the titles and addresses of your other open tabs. It can also take one over, and Umbra doesn't ask you first.</li>
+      <li>Your AI tool may send what it reads, page text and screenshots included, to the company that runs it.</li>
+      <li>Hidden values can still show up in a screenshot, or be read by JavaScript an agent runs. Umbra can also miss a password field with an unusual name.</li>
+      <li>To stop agents, use Pause agents. Taking back site access doesn't stop everything.</li>
+      <li>Chrome shows a debugging banner during some actions, such as background screenshots and recordings.</li>
+      <li>Umbra doesn't solve CAPTCHAs, and there's no Windows setup.</li>
+      <li>Nobody outside the project has audited its security. The <a href={`${REPO}/blob/main/THREAT_MODEL.md`} target="_blank" rel="noopener noreferrer">threat model</a> says what is protected and what isn't.</li>
+    </ul>
+    <p>The <a href="https://umbra-privacy.pages.dev" target="_blank" rel="noopener noreferrer">privacy policy</a> lists what Umbra reads and stores.</p>
   </div>
 </Layout>
+
+<style>
+  .lead { margin-block: 2rem 1.75rem; }
+  .safe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); gap: 2.5rem; align-items: start; }
+  .safe .ls-list li { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); }
+  .pair { margin-block-start: 2rem; }
+  #setup { scroll-margin-block-start: 1.5rem; }
+  .steps { list-style: none; counter-reset: step; margin: 1.25rem 0; padding: 0; }
+  .steps > li { counter-increment: step; position: relative; padding-inline-start: 2.75rem; margin-block-end: 1.75rem; }
+  .steps > li::before { content: counter(step); position: absolute; inset-inline-start: 0; inset-block-start: 0; color: var(--peach); font-weight: 700; font-size: 1.25rem; line-height: 1.4; }
+  .steps h3 { margin: 0 0 0.35rem; font-size: 1.0625rem; font-weight: 650; line-height: 1.65; color: var(--bright); }
+  .plain { margin: 0 0 1rem; padding-inline-start: 1.25rem; list-style: disc; max-inline-size: var(--measure); }
+  .plain li { margin-block-end: 0.5rem; }
+  .plain li::marker { color: var(--peach); }
+  @media (max-width: 1023px) {
+    .safe { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+    .popup { max-inline-size: 19rem; }
+  }
+  @media (max-width: 767px) {
+    .safe .ls-list li { grid-template-columns: minmax(0, 1fr); }
+    .steps > li { padding-inline-start: 2rem; }
+    .steps .code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  }
+</style>
