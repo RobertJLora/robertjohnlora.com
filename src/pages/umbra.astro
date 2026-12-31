@@ -34,7 +34,7 @@ const shots = [
     <p>The extension needs a helper, a small free program on your computer that your AI tool starts. It works with AI tools that can start a local MCP (Model Context Protocol) server, such as Claude Code, Claude Desktop, Cursor, and Codex.</p>
 
     {!STORE_HAS_07 && (
-      <p class="old-version"><strong>This page describes version 0.7.</strong> Until it's approved, the Chrome Web Store gives you 0.6.13. That version doesn't hide passwords from agents or check that the helper is yours. It has no Pause agents button and no tool for filling in a whole form, and taking back site access doesn't stop its screenshots or JavaScript. It also closes a tab that an agent took over when the agent is done, and an agent cleaning up a tab group can close your own tabs in it. Don't point it to a tab you want to keep. To disconnect agents in 0.6.13, turn off <strong>Enable loopback scanning</strong> in Umbra's settings, then choose <strong>Save And Reconnect</strong>.</p>
+      <p class="old-version"><strong>This page describes version 0.7.</strong> Until it's approved, the Chrome Web Store gives you 0.6.13. That version doesn't hide passwords from agents or check that the helper is yours. It has no Pause agents button and no tool for filling in a whole form, and taking back site access doesn't stop its screenshots or JavaScript. It also closes a tab that an agent took over when the agent is done, and an agent cleaning up a tab group can close your own tabs in it. Don't point it to a tab you want to keep. And each click reaches the page twice, so a checkbox can go on and straight off again, or a form can be sent two times. To disconnect agents in 0.6.13, turn off <strong>Enable loopback scanning</strong> in Umbra's settings, then choose <strong>Save And Reconnect</strong>.</p>
     )}
 
     <h2 class="sec-title">Why you can leave it open beside you</h2>
@@ -92,6 +92,7 @@ const shots = [
       <li>A new popup that lists each agent's tabs and pauses all agents with one button.</li>
       <li>An agent can fill in up to 50 fields of a form in one call. If one of them fails, that call doesn't submit the form. The fields that worked stay filled in.</li>
       <li>It can repeat the same steps for a list of up to 100 items.</li>
+      <li>A click reaches the page once. In older versions it arrived twice.</li>
       <li>The helper now proves it has your key when it connects. Older helpers are refused. If you saved your key before you updated the extension, an older one can still connect until an updated one has.</li>
       <li>When an agent reads a page, it no longer gets what's in the password, one-time code, and card fields Umbra recognizes.</li>
       <li>A tab an agent took over stays open when the agent is done.</li>
